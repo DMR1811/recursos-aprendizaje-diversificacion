@@ -62,7 +62,7 @@ a.card:hover{transform:translateY(-4px);border-color:rgba(176,35,138,.5)}
 .cta h3{font-size:1.8rem;margin:0 0 8px}
 .cta p{margin:0;max-width:650px}
 .cta .btn{background:var(--magenta);color:#fff}
-footer{text-align:center;padding:28px 20px;color:var(--texto);line-height:1.6;background:rgba(255,255,255,.48)}
+footer{display:block;width:100%;min-height:134px;margin:0;padding:36px 20px;box-sizing:border-box;text-align:center;color:var(--texto);line-height:1.6;background:rgba(255,255,255,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(176,35,138,.14)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 @media(max-width:580px){header{padding:15px 20px;align-items:flex-start}.hero{width:calc(100% - 28px);border-radius:22px}.toplink{font-size:.9rem}.card{padding:21px}.resource{padding:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -130,17 +130,34 @@ footer{text-align:center;padding:28px 20px;color:var(--texto);line-height:1.6;ba
 <path class="n" d="M1440 520C1260 600 1260 760 1120 900H1440Z"/>
 </svg>
 <header><a class="brand" href="recursos.html"><img class="gea-logo" src="logogeanuevo.png" alt="Logo GEA"><span>DIVERSIFICACIÓN<br><small>RECURSOS DE APRENDIZAJE</small></span></a>
-<nav class="area-navigation" aria-label="Navegación"><a href="datos-equipo.html">Conoce al equipo</a><a href="recursos.html">&lt; Todas las áreas</a></nav></header>
-<section class="hero"><div class="eyebrow">ÁREA · Datos </div><h1>Explora el mundo del manejo de la información</h1><p>Selecciona una categoría para descubrir los recursos de Ingeniería de Sistemas y Estadística para fortalecer el manejo, la comprensión y el análisis de datos.</p></section>
+<nav class="area-navigation" aria-label="Navegación"><a href="recursos.html">&lt; Todas las áreas</a></nav></header>
+<section class="hero"><div class="eyebrow">ÁREA · Datos </div><h1>Explora el mundo del manejo de la información</h1><p>Selecciona una categoría para descubrir recursos de Ingeniería de Sistemas, Estadística y Ciencias de la computación, y fortalecer el manejo, la comprensión y el análisis de datos.</p></section>
 <main><div class="section-head"><div class="kicker">Rutas de exploración</div><h2>¿Qué te interesa explorar?</h2><p>Cada disciplina cuenta con un espacio propio donde encontrarás presentaciones, documentos y recursos digitales elaborados por sus tutoras y tutores.</p></div>
- <main><section class="grid">
+<section class="grid">
 <a class="card" href="datos-sistemas.html">
- <div class="symbol">IS</div><div><div class="num"></div><h3>Ingeniería de Sistemas</h3>
- <p>Recursos sobre manipulación, visualización de datos y fundamentos de bases de datos y SQL.</p>
- <span class="card-bottom">Explorar área &gt;</span></div></a>
+ <div class="symbol">IS</div>
+ <div>
+  <h3>Ingeniería de Sistemas</h3>
+  <p>Recursos sobre manipulación, visualización de datos y fundamentos de bases de datos y SQL.</p>
+  <span class="card-bottom">Explorar categoría &gt;</span>
+ </div>
+</a>
 <a class="card" href="datos-estadistica.html">
- <div class="symbol">ES</div><div><div class="num"></div><h3>Estadística</h3>
- <p>Introducción a los datos estadísticos, sus tipos y las estrategias de muestreo en ciencias humanas.</p>
- <span class="card-bottom">Explorar área &gt;</span></div></a>
-</section></main>
+ <div class="symbol">ES</div>
+ <div>
+  <h3>Estadística</h3>
+  <p>Introducción a los datos estadísticos, sus tipos y las estrategias de muestreo en ciencias humanas.</p>
+  <span class="card-bottom">Explorar categoría &gt;</span>
+ </div>
+</a>
+<a class="card" href="datos-computacion.html">
+ <div class="symbol">CC</div>
+ <div>
+  <h3>Ciencias de la computación</h3>
+  <p>Explora los fundamentos de la programación mediante una introducción al lenguaje Python.</p>
+  <span class="card-bottom">Explorar categoría &gt;</span>
+ </div>
+</a>
+</section>
+<div class="notice"><strong>¿Cómo navegar?</strong> Selecciona una disciplina para consultar sus recursos. Desde allí podrás regresar al área de Ciencias o al portal general de Diversificación.</div></main>
 <footer>Diversificación · Área de Datos<br>Un espacio para explorar y aprender en comunidad.</footer></body></html>

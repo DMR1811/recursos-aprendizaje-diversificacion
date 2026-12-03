@@ -21,6 +21,7 @@ a:focus-visible{outline:3px solid var(--petroleo);outline-offset:3px}
 .bg .p{fill:var(--petroleo);fill-opacity:.25}
 .bg .n{fill:var(--blanco);fill-opacity:.40}
 header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px clamp(20px,6vw,86px)}
+.navlinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.08em;font-size:.95rem;color:var(--texto)}
 .logo-wrap{width:88px;height:46px;border-radius:10px;background:#B0238A;border:0;display:grid;place-items:center;overflow:hidden;padding:5px 8px;flex:0 0 auto}
 .logo-wrap img{width:100%;height:100%;object-fit:contain}
@@ -64,7 +65,7 @@ footer{
  backdrop-filter:blur(8px);
  -webkit-backdrop-filter:blur(8px);
 }
-@media(max-width:760px){header{align-items:flex-start}.brand{font-size:.8rem}.logo-wrap{width:70px;height:40px;padding:4px 6px}.grid{grid-template-columns:1fr}.card{padding:21px}.hero{width:calc(100% - 28px)}main{padding:42px 16px 56px}}
+@media(max-width:760px){header{align-items:flex-start}.navlinks{gap:16px}.brand{font-size:.8rem}.logo-wrap{width:70px;height:40px;padding:4px 6px}.grid{grid-template-columns:1fr}.card{padding:21px}.hero{width:calc(100% - 28px)}main{padding:42px 16px 56px}}
 
 .poster-frame{
  display:block;
@@ -126,7 +127,7 @@ footer{
   <span class="logo-wrap"><img src="logogeanuevo.png" alt="Logo GEA"></span>
   <span>DIVERSIFICACIÓN<small>RECURSOS DE APRENDIZAJE</small></span>
  </div>
- <a class="toplink" href="recursos.html">&lt; Portal general</a>
+ <nav class="navlinks"><a class="toplink" href="habilidades-equipo.html">Conoce al equipo</a><a class="toplink" href="recursos.html">&lt; Portal general</a></nav>
 </header>
 <section class="hero">
  <div class="eyebrow">Área · Habilidades para el aprendizaje </div>

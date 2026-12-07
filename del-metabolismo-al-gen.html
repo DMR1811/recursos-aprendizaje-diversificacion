@@ -1,0 +1,2508 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Del Metabolismo al Gen · Bases bioquímicas para biología molecular y celular</title>
+  <style>
+    :root {
+      --forest: #173c32;
+      --deep: #102b25;
+      --leaf: #47785d;
+      --sage: #b9c9ae;
+      --pale: #e9eee3;
+      --paper: #f5f2e8;
+      --ink: #202b25;
+      --muted: #5d6961;
+      --orange: #d97835;
+      --orange-dark: #b95e20;
+      --yellow: #d9bd45;
+      --line: #cbd2c5;
+      --white: #fffdf7;
+      --red: #a84c3e;
+      --red-bg: #f9ecea;
+      --green-bg: #e7f0e9;
+      --warn-bg: #fbf6e3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea { font-family: inherit; }
+    button { cursor: pointer; transition: all 0.18s ease; }
+
+    /* Header & Navigation */
+    header {
+      background: var(--forest);
+      color: var(--paper);
+      padding: 16px max(4vw, 20px);
+      border-bottom: 5px solid var(--orange);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 20px rgba(16, 43, 37, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      color: var(--white);
+    }
+
+    .brand small {
+      display: block;
+      font: 10px monospace;
+      letter-spacing: 0.16em;
+      color: #d8dfcf;
+      margin-top: 3px;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e4ebe0;
+      padding: 8px 12px;
+      font: 11px monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 4px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: var(--orange);
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .user-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 11px monospace;
+      color: #d8dfcf;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 6px 10px;
+      font: 10px monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 4px;
+    }
+
+    .logout-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* Main Container */
+    .shell {
+      max-width: 1140px;
+      margin: auto;
+      padding: 36px 22px 90px;
+    }
+
+    /* Typography & Helpers */
+    .eyebrow {
+      font: 11px monospace;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      font-weight: bold;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      line-height: 1.18;
+      color: var(--forest);
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.8vw, 54px);
+      max-width: 860px;
+      margin: 10px 0 18px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      margin: 6px 0 14px;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin: 0 0 10px;
+    }
+
+    p { max-width: 800px; margin: 0 0 14px; }
+
+    .lead {
+      font: 19px Georgia, serif;
+      color: #4b5950;
+      max-width: 780px;
+      line-height: 1.55;
+    }
+
+    .sans { font-family: Arial, Helvetica, sans-serif; }
+    .mono { font-family: monospace; }
+    .muted { color: var(--muted); }
+    .small { font-size: 14px; }
+    .xs { font-size: 12px; }
+
+    /* Cards & Panels */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 28px;
+      margin: 20px 0;
+      box-shadow: 0 2px 10px rgba(23, 60, 50, 0.04);
+    }
+
+    .rule {
+      border-top: 1px solid var(--line);
+      margin: 24px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .tile {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tile:hover {
+      border-color: var(--leaf);
+      transform: translateY(-2px);
+    }
+
+    .tile .num {
+      font: 11px monospace;
+      color: var(--orange);
+      font-weight: bold;
+      letter-spacing: 0.1em;
+    }
+
+    .tile h3 {
+      font-size: 20px;
+      margin: 8px 0 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--forest);
+      color: #fff;
+      border: 1px solid var(--forest);
+      border-radius: 4px;
+      padding: 12px 20px;
+      font: 12px monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .btn.alt {
+      background: transparent;
+      color: var(--forest);
+    }
+
+    .btn.alt:hover:not(:disabled) {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .btn.sm {
+      padding: 8px 13px;
+      font-size: 11px;
+    }
+
+    .btn.orange {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    .btn.orange:hover:not(:disabled) {
+      background: var(--orange-dark);
+      border-color: var(--orange-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: var(--pale);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font: 11px monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font: 10px monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: bold;
+    }
+
+    .status-high { background: var(--green-bg); color: var(--forest); border: 1px solid #b5d1bc; }
+    .status-mid { background: var(--warn-bg); color: #7a5c00; border: 1px solid #e6d18a; }
+    .status-low { background: var(--red-bg); color: var(--red); border: 1px solid #e2b8b2; }
+
+    /* Progress & Quiz */
+    .progress {
+      height: 8px;
+      background: #dfe5d9;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: var(--orange);
+      width: 0;
+      transition: width 0.25s ease;
+    }
+
+    .q-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 14px 0 6px;
+    }
+
+    .q-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      font: 11px monospace;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .q-dot.answered {
+      background: var(--pale);
+      border-color: var(--leaf);
+      color: var(--forest);
+      font-weight: bold;
+    }
+
+    .q-dot.current {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .question {
+      font: 22px Georgia, serif;
+      line-height: 1.4;
+      margin: 16px 0 22px;
+      max-width: 860px;
+      color: var(--forest);
+    }
+
+    .option {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #f8f7f1;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 15px 16px;
+      margin: 10px 0;
+      cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      transition: all 0.15s ease;
+    }
+
+    .option:hover {
+      border-color: var(--leaf);
+      background: #f1f5ee;
+    }
+
+    .option input {
+      margin-top: 4px;
+      accent-color: var(--forest);
+      transform: scale(1.15);
+    }
+
+    .option.selected {
+      background: #e5efe3;
+      border-color: var(--forest);
+      box-shadow: inset 3px 0 0 var(--forest);
+    }
+
+    .navline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* Inline Message Box (replaces alert) */
+    .inline-msg {
+      padding: 12px 16px;
+      border-left: 4px solid var(--orange);
+      background: #fbf2e9;
+      color: #7c380c;
+      font: 13px Arial, Helvetica, sans-serif;
+      margin: 14px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Diagnostic Bars */
+    .barrow {
+      display: grid;
+      grid-template-columns: 230px 1fr 155px;
+      gap: 14px;
+      align-items: center;
+      margin: 14px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+    }
+
+    .bar {
+      height: 12px;
+      background: #e0e5dc;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--leaf);
+      transition: width 0.4s ease;
+    }
+
+    .bar i.low { background: var(--red); }
+    .bar i.mid { background: var(--orange); }
+    .bar i.high { background: var(--forest); }
+
+    /* Route Items */
+    .routeitem {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .routeitem .n {
+      font: 24px Georgia, serif;
+      color: var(--orange);
+      font-weight: bold;
+    }
+
+    /* Educational Modules & Concept Cards */
+    .callout {
+      background: var(--pale);
+      padding: 18px 20px;
+      border-left: 4px solid var(--leaf);
+      border-radius: 0 5px 5px 0;
+      margin: 18px 0;
+    }
+
+    .concept-card {
+      background: #fcfbf6;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--yellow);
+      border-radius: 5px;
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+
+    .concept-card.needs-review {
+      border-left-color: var(--orange);
+      background: #fffaf4;
+    }
+
+    .concept-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .concept-title {
+      font: 19px Georgia, serif;
+      color: var(--forest);
+      font-weight: bold;
+    }
+
+    .bio-example {
+      background: #f0f4ec;
+      border-radius: 4px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      color: #26362d;
+    }
+
+    .bio-example strong {
+      color: var(--forest);
+      font-family: monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px;
+      margin: 22px 0;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font: 12px Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      margin-top: 8px;
+      resize: vertical;
+    }
+
+    /* Review Accordion */
+    .review-item {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 16px;
+      margin: 12px 0;
+      background: #faf9f3;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+    }
+
+    .review-item.wrong {
+      border-left: 4px solid var(--red);
+      background: #fdf7f6;
+    }
+
+    .review-item.right {
+      border-left: 4px solid var(--leaf);
+      background: #f5faf6;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Footer */
+    footer {
+      background: var(--deep);
+      color: #dce3d6;
+      padding: 26px max(4vw, 22px);
+      font: 11px monospace;
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+
+    /* Auth Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 32, 26, 0.55);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .modalbox {
+      width: min(560px, 100%);
+      background: var(--paper);
+      border: 1px solid #9baa98;
+      border-radius: 6px;
+      box-shadow: 0 25px 80px rgba(7, 27, 22, 0.55);
+      padding: clamp(24px, 5vw, 40px);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modalbox:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 100%;
+      background: var(--orange);
+      border-radius: 6px 0 0 6px;
+    }
+
+    .modalbox h1 {
+      font-size: clamp(26px, 4.5vw, 38px);
+      margin: 8px 0 12px;
+    }
+
+    .modalbox .quote {
+      font: italic 18px Georgia, serif;
+      color: var(--leaf);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: block;
+      margin: 14px 0;
+    }
+
+    .field span {
+      display: block;
+      font: 11px monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      color: var(--forest);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 20px;
+      margin: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tabs button {
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: none;
+      padding: 8px 2px;
+      color: var(--muted);
+      font: 12px monospace;
+      letter-spacing: 0.06em;
+    }
+
+    .tabs button.active {
+      color: var(--forest);
+      border-color: var(--orange);
+      font-weight: bold;
+    }
+
+    /* Comparison Table */
+    .comp-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr 90px;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .barrow { grid-template-columns: 1fr auto; }
+      .barrow .bar { grid-column: 1 / -1; grid-row: 2; }
+      .routeitem { grid-template-columns: 36px 1fr; }
+      .routeitem .route-action { grid-column: 2; margin-top: 8px; }
+      .comp-row { grid-template-columns: 1fr 1fr; }
+      .comp-row > div:first-child { grid-column: 1 / -1; font-weight: bold; }
+      .panel { padding: 20px 16px; }
+      .question { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="navigate('home')">
+        DEL METABOLISMO AL GEN
+        <small>DIAGNÓSTICO Y GUÍA DE BIOLOGÍA MOLECULAR Y CELULAR</small>
+      </div>
+
+      <nav class="nav-bar" id="mainNav">
+        <button class="nav-btn active" data-nav="home" onclick="navigate('home')">Inicio</button>
+        <button class="nav-btn" data-nav="quiz" onclick="openDiagnosticNav()">Diagnóstico (36)</button>
+        <button class="nav-btn" data-nav="results" onclick="openResultsNav()">Mi Diagnóstico</button>
+        <button class="nav-btn" data-nav="library" onclick="navigate('library')">Biblioteca de Temas</button>
+        <button class="nav-btn" data-nav="saved" onclick="navigate('saved')">Mi Progreso</button>
+      </nav>
+
+      <div class="user-controls">
+        <span id="userBadge">INVITADO</span>
+        <button class="logout-btn" onclick="logout()">Cambiar usuario</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- 1. HOME SECTION -->
+    <section id="home">
+      <div class="eyebrow">01 / DIAGNÓSTICO · 02 / GUÍA PERSONALIZADA · 03 / APROPIACIÓN</div>
+      <h1>Una ruta para entender lo que ocurre dentro de la célula.</h1>
+      <p class="lead">Este recurso identifica exactamente qué bases bioquímicas necesitas fortalecer para comprender procesos de biología molecular y celular, y te ofrece las explicaciones completas para estudiar desde el punto exacto donde lo necesitas.</p>
+
+      <div class="panel">
+        <div class="eyebrow">¿CÓMO FUNCIONA ESTE RECURSO?</div>
+        <div class="grid" style="margin-top: 16px;">
+          <div class="tile">
+            <div>
+              <span class="num">ETAPA 01</span>
+              <h3>Diagnóstico de 36 preguntas</h3>
+              <p class="small sans muted">Evalúa 6 dimensiones bioquímicas fundamentales (6 preguntas por dimensión). Puedes pausar y retomar cuando quieras; tu progreso se guarda automáticamente.</p>
+            </div>
+          </div>
+          <div class="tile">
+            <div>
+              <span class="num">ETAPA 02</span>
+              <h3>Ruta y Biblioteca Explicativa</h3>
+              <p class="small sans muted">Recibe un mapa detallado de tus brechas y estudia aquí mismo cada uno de los 36 conceptos con explicaciones claras, diagramas y ejemplos celulares.</p>
+            </div>
+          </div>
+          <div class="tile">
+            <div>
+              <span class="num">ETAPA 03</span>
+              <h3>Evaluación de Apropiación</h3>
+              <p class="small sans muted">Resuelve 12 situaciones biológicas aplicadas para comprobar tu avance comparando tu desempeño antes y después del estudio.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule"></div>
+        <div class="row">
+          <button class="btn" id="homePrimaryBtn" onclick="startOrResumeDiagnostic()">Comenzar diagnóstico (36 preguntas)</button>
+          <button class="btn alt" onclick="navigate('library')">Explorar los 6 temas directamente</button>
+          <button class="btn alt hidden" id="homeResultsBtn" onclick="navigate('results')">Ver mi último diagnóstico</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <div class="eyebrow">LAS SEIS DIMENSIONES DEL PROGRAMA</div>
+        <h2 style="font-size: 26px; margin-bottom: 16px;">De las propiedades del agua a la regulación genética</h2>
+        <div class="grid" id="dimensionTiles"></div>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ SECTION (DIAGNOSTIC & POST-TEST) -->
+    <section id="quiz" class="hidden">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <div class="eyebrow" id="quizEyebrow">DIAGNÓSTICO INICIAL</div>
+          <h2 id="quizTitle">¿Qué sabes hasta ahora?</h2>
+        </div>
+        <button class="btn alt sm" onclick="navigate('home')">Guardar y salir al inicio</button>
+      </div>
+
+      <div class="progress"><span id="quizProgress"></span></div>
+      <div class="row" style="justify-content: space-between;">
+        <span class="muted xs mono" id="quizMeta"></span>
+        <span class="muted xs mono" id="quizAnsweredCount"></span>
+      </div>
+
+      <!-- Question navigator pills -->
+      <div class="q-map" id="questionMap" title="Haz clic en cualquier número para ir a esa pregunta"></div>
+
+      <div class="panel">
+        <div class="row" style="justify-content: space-between;">
+          <span class="tag" id="qDimension"></span>
+          <span class="xs mono muted" id="qNumberTag"></span>
+        </div>
+
+        <div class="question" id="qStem"></div>
+        <div id="qOptions"></div>
+        <div id="quizMessage" class="inline-msg hidden"></div>
+
+        <div class="navline">
+          <button class="btn alt" id="prevBtn" onclick="move(-1)">← Anterior</button>
+          <div class="row">
+            <button class="btn alt sm hidden" id="jumpUnansweredBtn" onclick="jumpToUnanswered()">Ir a primera sin responder</button>
+            <button class="btn" id="nextBtn" onclick="move(1)">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DIAGNOSTIC RESULTS & STUDY GUIDE -->
+    <section id="results" class="hidden">
+      <div class="eyebrow">INFORME DIAGNÓSTICO PERSONALIZADO</div>
+      <h2>Tu mapa conceptual y guía de estudio</h2>
+      <p class="lead" id="resultLead"></p>
+
+      <!-- Global Summary Cards -->
+      <div class="grid" id="resultSummaryCards" style="margin: 20px 0;"></div>
+
+      <!-- Dimension Breakdown -->
+      <div class="panel">
+        <div class="row" style="justify-content: space-between;">
+          <h3>Desempeño por dimensión bioquímica</h3>
+          <span class="xs mono muted">UMBRAL DE CONSOLIDACIÓN: ≥ 80%</span>
+        </div>
+        <div id="scoreBars" style="margin-top: 16px;"></div>
+        <div class="rule"></div>
+        <p class="xs sans muted" style="margin:0;">
+          <strong>Interpretación:</strong> <span class="badge-status status-high">Consolidado (≥80%)</span> indica dominio sólido;
+          <span class="badge-status status-mid">En desarrollo (50–79%)</span> sugiere repaso puntual;
+          <span class="badge-status status-low">Prioritario (&lt;50%)</span> indica que conviene estudiar esta base antes de avanzar a temas complejos.
+        </p>
+      </div>
+
+      <!-- Personalized Study Guide -->
+      <div class="panel">
+        <div class="eyebrow">GUÍA DE ESTUDIO RECOMENDADA</div>
+        <h3>¿Desde dónde empezar a estudiar y qué reforzar?</h3>
+        <p class="sans small" id="routeIntro"></p>
+        <div id="routeList"></div>
+        <div class="rule"></div>
+        <div class="row">
+          <button class="btn orange" onclick="beginLearning(0)">Comenzar ruta de estudio recomendada →</button>
+          <button class="btn alt" onclick="startPostTest()">Ir directo a evaluación de apropiación (12 preguntas)</button>
+          <button class="btn alt" onclick="startDiagnostic(true)">Repetir diagnóstico desde cero</button>
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review -->
+      <div class="panel">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <div class="eyebrow">RETROALIMENTACIÓN DETALLADA</div>
+            <h3 style="margin-top:4px;">Revisión de las 36 preguntas del diagnóstico</h3>
+          </div>
+          <div class="row">
+            <button class="btn alt sm" onclick="toggleReviewFilter('missed')">Ver solo falladas</button>
+            <button class="btn alt sm" onclick="toggleReviewFilter('all')">Ver todas (36)</button>
+            <button class="btn sm" id="toggleReviewBtn" onclick="toggleReviewPanel()">Mostrar revisión</button>
+          </div>
+        </div>
+        <div id="diagnosticReviewContainer" class="hidden" style="margin-top: 18px;"></div>
+      </div>
+    </section>
+
+    <!-- 4. LIBRARY OF ALL 6 TOPICS -->
+    <section id="library" class="hidden">
+      <div class="eyebrow">BIBLIOTECA DE ESTUDIO · 6 DIMENSIONES · 36 CONCEPTOS</div>
+      <h2>Bases bioquímicas explicadas paso a paso</h2>
+      <p class="lead">Explora libremente cualquiera de las seis dimensiones. Cada módulo explica a fondo los conceptos evaluados en el diagnóstico, con ejemplos celulares reales, esquemas visuales y autoevaluación.</p>
+
+      <div class="grid" id="libraryGrid" style="margin-top: 22px;"></div>
+    </section>
+
+    <!-- 5. LEARNING MODULE VIEW (FULL EXPLANATIONS + SVG + SELF-CHECK) -->
+    <section id="learning" class="hidden">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <div class="eyebrow" id="learnModeEyebrow">MÓDULO DE ESTUDIO</div>
+          <h2 id="learningTitle">Título de la dimensión</h2>
+        </div>
+        <div class="row">
+          <button class="btn alt sm" onclick="navigate('library')">Ver todos los módulos</button>
+          <button class="btn alt sm hidden" id="backToDiagBtn" onclick="navigate('results')">Volver a mi diagnóstico</button>
+        </div>
+      </div>
+
+      <div class="progress"><span id="learnProgress"></span></div>
+      <div class="row" style="justify-content: space-between;">
+        <span class="muted xs mono" id="learnMeta"></span>
+        <span id="moduleCompletedBadge"></span>
+      </div>
+
+      <div class="panel" id="lessonContent"></div>
+
+      <div class="navline">
+        <button class="btn alt" id="prevLessonBtn" onclick="changeLesson(-1)">← Módulo anterior</button>
+        <div class="row">
+          <button class="btn alt" id="markCompleteBtn" onclick="toggleModuleComplete()">Marcar módulo como estudiado</button>
+          <button class="btn" id="nextLessonBtn" onclick="changeLesson(1)">Siguiente módulo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. POST-TEST INTRO -->
+    <section id="posttest" class="hidden">
+      <div class="eyebrow">ETAPA 03 · COMPROBACIÓN DE APROPIACIÓN</div>
+      <h2>¿Qué cambió después del repaso?</h2>
+      <p class="lead">Estas preguntas presentan situaciones experimentales y celulares nuevas para comprobar si puedes aplicar los principios bioquímicos, más allá de memorizar definiciones.</p>
+      <div class="panel">
+        <p id="postIntro" class="sans"></p>
+        <div class="row" style="margin-top: 18px;">
+          <button class="btn orange" onclick="startPostTest(false)">Evaluar módulos de mi ruta</button>
+          <button class="btn alt" onclick="startPostTest(true)">Evaluar las 6 dimensiones completas (12 preguntas)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL APPROPRIATION RESULTS -->
+    <section id="final" class="hidden">
+      <div class="eyebrow">RESULTADO DE APROPIACIÓN</div>
+      <h2>Comparación de tu aprendizaje</h2>
+      <p class="lead" id="finalLead"></p>
+
+      <div class="panel">
+        <h3>Antes (Diagnóstico) vs. Después (Evaluación de Apropiación)</h3>
+        <div id="finalBars" style="margin-top: 16px;"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Retroalimentación y próximos pasos</h3>
+        <div id="remediation" class="sans"></div>
+        <div class="rule"></div>
+        <div class="row">
+          <button class="btn orange" id="retryWeakBtn" onclick="retryWeak()">Repasar dimensiones pendientes</button>
+          <button class="btn alt" onclick="navigate('library')">Explorar biblioteca completa</button>
+          <button class="btn alt" onclick="navigate('home')">Volver al inicio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SAVED PROGRESS & NOTES -->
+    <section id="saved" class="hidden">
+      <div class="eyebrow">HISTORIAL Y PROGRESO LOCAL</div>
+      <h2>Tu proceso guardado en este dispositivo</h2>
+      <div class="panel" id="savedContent"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    DEL METABOLISMO AL GEN · RECURSO EDUCATIVO DE DIAGNÓSTICO Y APRENDIZAJE EN BIOLOGÍA MOLECULAR Y CELULAR
+  </footer>
+
+  <!-- AUTHENTICATION MODAL -->
+  <div class="modal" id="welcomeModal">
+    <div class="modalbox">
+      <div class="eyebrow">BIENVENIDO/A · PUNTO DE PARTIDA</div>
+      <h1>Del Metabolismo al Gen</h1>
+      <p class="quote">Porque para estudiar biología molecular, primero hay que saber desde dónde empezar.</p>
+      <p class="sans small">Inicia sesión o crea una cuenta local para guardar tu avance en las 36 preguntas, tu diagnóstico personalizado, los módulos estudiados y tus notas.</p>
+
+      <div class="tabs">
+        <button id="loginTab" class="active" onclick="setAuthMode('login')">INICIAR SESIÓN</button>
+        <button id="registerTab" onclick="setAuthMode('register')">CREAR CUENTA</button>
+      </div>
+
+      <form id="authForm" onsubmit="auth(event)">
+        <label class="field">
+          <span>Nombre de usuario o correo</span>
+          <input id="username" autocomplete="username" placeholder="Ej. camila.bio" required minlength="3">
+        </label>
+        <label class="field">
+          <span>Contraseña</span>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Mínimo 4 caracteres" required minlength="4">
+        </label>
+        <div id="authError" class="inline-msg hidden"></div>
+        <div class="row" style="margin-top: 18px;">
+          <button class="btn" id="authSubmit" type="submit">Entrar y guardar mi proceso</button>
+          <button class="btn alt" type="button" onclick="guestLogin()">Entrar como Invitado</button>
+        </div>
+      </form>
+
+      <p class="xs sans muted" style="margin-top: 18px; margin-bottom: 0;">
+        Nota: Los datos y avances se almacenan localmente en tu navegador (<code>localStorage</code>) asociados a tu usuario.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BANCO DE PREGUNTAS DEL DIAGNÓSTICO (36 PREGUNTAS, 6 POR DIMENSIÓN)
+    // =========================================================================
+    const QUESTIONS = [
+      // Dimensión 1: Agua e interacciones
+      { id: 1, stem: "¿Qué explica principalmente que una molécula de agua sea polar?", opts: ["El oxígeno y los hidrógenos comparten los electrones por igual.", "El oxígeno atrae con mayor fuerza los electrones y la molécula tiene geometría angular.", "Los enlaces O–H son iónicos y el agua no tiene geometría definida.", "La molécula tiene carga neta positiva."], ans: "B", concept: "Polaridad y geometría del agua", dim: "Agua e interacciones", exp: "La mayor electronegatividad del oxígeno genera enlaces O–H polares, y la geometría angular (~104.5°) evita que los dipolos se cancelen entre sí." },
+      { id: 2, stem: "¿Por qué muchas moléculas no polares tienden a agruparse en agua?", opts: ["Porque forman enlaces covalentes entre sí al entrar en agua.", "Porque el agua las transforma químicamente en moléculas polares.", "Porque su agrupación reduce la superficie no polar expuesta al agua y reorganiza menos moléculas de agua.", "Porque el agua repele activamente cualquier molécula sin carga."], ans: "C", concept: "Efecto hidrofóbico", dim: "Agua e interacciones", exp: "El efecto hidrofóbico es impulsado por la entropía del solvente: al agruparse las regiones apolares, se liberan moléculas de agua ordenadas alrededor de ellas." },
+      { id: 3, stem: "¿Cuál descripción corresponde mejor a un puente de hidrógeno?", opts: ["Un enlace covalente entre dos átomos de carbono.", "Una interacción entre un H unido covalentemente a un átomo electronegativo y otro átomo electronegativo con pares disponibles.", "Una transferencia completa de electrones entre dos moléculas.", "Una interacción que solo ocurre entre moléculas con carga neta."], ans: "B", concept: "Puentes de hidrógeno", dim: "Agua e interacciones", exp: "Un donador (como –OH o –NH) comparte parcialmente su hidrógeno con un aceptor electronegativo (como O o N) con pares electrónicos libres." },
+      { id: 4, stem: "Si cambia el pH del medio, ¿por qué puede cambiar la conformación de una proteína?", opts: ["Porque cambia la protonación de grupos funcionales y, con ello, sus cargas e interacciones.", "Porque todos los enlaces peptídicos se rompen inmediatamente.", "Porque los aminoácidos se convierten en nucleótidos.", "Porque el pH modifica el número de átomos de cada aminoácido."], ans: "A", concept: "pH y protonación", dim: "Agua e interacciones", exp: "Al variar el pH, los grupos ionizables ganan o pierden protones (H+), alterando puentes salinos y atracciones electrostáticas que estabilizan el plegamiento." },
+      { id: 5, stem: "¿Qué hace un sistema amortiguador (buffer) cuando se agregan pequeñas cantidades de ácido o base?", opts: ["Impide cualquier cambio químico del medio.", "Elimina todos los protones de la solución.", "Puede captar o liberar protones y así limitar los cambios de pH.", "Convierte los ácidos en sales insolubles."], ans: "C", concept: "Sistemas amortiguadores", dim: "Agua e interacciones", exp: "Un par ácido débil / base conjugada absorbe H+ añadidos o libera H+ cuando disminuye su concentración, estabilizando el pH celular." },
+      { id: 6, stem: "¿Qué interacción puede establecerse entre las cadenas laterales de un glutamato y una lisina a pH fisiológico?", opts: ["Un enlace fosfodiéster.", "Un puente disulfuro.", "Un enlace peptídico espontáneo.", "Una interacción electrostática entre cargas opuestas."], ans: "D", concept: "Interacciones electrostáticas", dim: "Agua e interacciones", exp: "A pH ~7.4, el glutamato tiene carga negativa (–COO⁻) y la lisina carga positiva (–NH₃⁺), permitiendo un puente salino." },
+
+      // Dimensión 2: Biomoléculas (BUG CORREGIDO EN P7: ans = "A")
+      { id: 7, stem: "En una proteína, ¿qué relación existe entre aminoácidos y polipéptido?", opts: ["Los aminoácidos son monómeros que se unen mediante enlaces peptídicos.", "Los aminoácidos son polímeros formados por proteínas.", "Cada aminoácido contiene una molécula completa de ADN.", "Los aminoácidos se unen únicamente mediante puentes de hidrógeno."], ans: "A", concept: "Monómeros y polímeros", dim: "Biomoléculas", exp: "Los aminoácidos son las unidades monoméricas que se ensamblan linealmente mediante enlaces peptídicos covalentes para formar un polipéptido." },
+      { id: 8, stem: "¿Qué grupos participan directamente en la formación de un enlace peptídico?", opts: ["Dos grupos R de aminoácidos consecutivos.", "Dos grupos fosfato.", "El grupo carboxilo de un aminoácido y el grupo amino de otro.", "Dos grupos hidroxilo de azúcares."], ans: "C", concept: "Aminoácidos y enlace peptídico", dim: "Biomoléculas", exp: "El carbono del grupo α-carboxilo de un aminoácido reacciona con el nitrógeno del grupo α-amino del siguiente, liberando una molécula de agua." },
+      { id: 9, stem: "¿Qué ocurre durante la hidrólisis de un enlace peptídico?", opts: ["Se incorpora agua para romper el enlace y separar los fragmentos.", "Se elimina agua para unir dos aminoácidos.", "Se convierten los aminoácidos en bases nitrogenadas.", "Se forma un puente disulfuro."], ans: "A", concept: "Condensación e hidrólisis", dim: "Biomoléculas", exp: "La hidrólisis utiliza una molécula de agua (H–OH) para escindir el enlace covalente entre monómeros, proceso catalizado por proteasas." },
+      { id: 10, stem: "¿Qué parte de un aminoácido varía entre los distintos aminoácidos estándar?", opts: ["El carbono alfa.", "El grupo amino común.", "El grupo carboxilo común.", "La cadena lateral o grupo R."], ans: "D", concept: "Cadena lateral R", dim: "Biomoléculas", exp: "Los 20 aminoácidos estándar comparten el mismo esqueleto central (Cα, –NH₂, –COOH, –H) y se diferencian únicamente por su grupo R." },
+      { id: 11, stem: "¿Qué componentes forman un nucleótido?", opts: ["Una base nitrogenada y un aminoácido.", "Una base nitrogenada, una pentosa y uno o más grupos fosfato.", "Una pentosa y dos cadenas polipeptídicas.", "Un lípido, una base y un fosfato."], ans: "B", concept: "Nucleósidos y nucleótidos", dim: "Biomoléculas", exp: "Un nucleótido consta de tres partes: base nitrogenada, azúcar pentosa (ribosa o desoxirribosa) y de uno a tres grupos fosfato." },
+      { id: 12, stem: "¿Qué propiedad de los fosfolípidos favorece la formación espontánea de bicapas en agua?", opts: ["Son completamente hidrofóbicos.", "Tienen dos cabezas polares y colas cargadas.", "Son anfipáticos: poseen una región polar y otra apolar.", "Forman enlaces peptídicos entre sus colas."], ans: "C", concept: "Fosfolípidos anfipáticos", dim: "Biomoléculas", exp: "Al ser anfipáticos, sus cabezas polares interactúan con el agua exterior e interior, mientras sus colas hidrocarbonadas se resguardan en el centro." },
+
+      // Dimensión 3: Proteínas y enzimas
+      { id: 13, stem: "¿Qué información describe la estructura primaria de una proteína?", opts: ["La secuencia lineal de aminoácidos.", "La asociación de varias subunidades.", "El plegamiento tridimensional completo.", "La disposición de hélices alfa y láminas beta."], ans: "A", concept: "Estructura primaria y plegamiento", dim: "Proteínas y enzimas", exp: "La estructura primaria es el orden específico de aminoácidos codificado por el gen, el cual determina cómo se plegará la cadena." },
+      { id: 14, stem: "Una proteína se desnaturaliza por temperatura elevada. ¿Qué es lo más probable?", opts: ["Que todos sus enlaces peptídicos se rompan necesariamente.", "Que se convierta en ADN.", "Que aumente siempre su actividad catalítica.", "Que pierda parte de su conformación sin que necesariamente se rompa la cadena peptídica."], ans: "D", concept: "Desnaturalización", dim: "Proteínas y enzimas", exp: "El calor rompe interacciones débiles (puentes de hidrógeno, interacciones hidrofóbicas) desplegando la proteína sin romper su esqueleto covalente." },
+      { id: 15, stem: "¿Qué ocurre principalmente en el sitio activo de una enzima?", opts: ["Se almacena permanentemente el producto.", "El sustrato se une y ocurre la catálisis.", "Se sintetiza ATP en todas las enzimas.", "Se destruye la enzima después de una reacción."], ans: "B", concept: "Sitio activo y sustrato", dim: "Proteínas y enzimas", exp: "El sitio activo es una hendidura tridimensional con residuos específicos que reconocen al sustrato y catalizan su transformación." },
+      { id: 16, stem: "¿Cómo acelera una enzima una reacción?", opts: ["Aumentando el ΔG de la reacción.", "Cambiando el equilibrio para favorecer siempre los productos.", "Disminuyendo la energía de activación al estabilizar estados de transición o facilitar una ruta alternativa.", "Aportando energía ilimitada al sistema."], ans: "C", concept: "Energía de activación", dim: "Proteínas y enzimas", exp: "Las enzimas estabilizan el estado de transición, reduciendo la barrera de energía de activación (Ea) sin alterar el ΔG neto de la reacción." },
+      { id: 17, stem: "¿Qué explica mejor la especificidad de una enzima por su sustrato?", opts: ["La complementariedad de forma, cargas e interacciones químicas en el sitio activo.", "Que la enzima reconoce cualquier molécula pequeña.", "Que el sustrato siempre tiene la misma secuencia que la enzima.", "Que la unión depende exclusivamente del tamaño."], ans: "A", concept: "Especificidad y ajuste inducido", dim: "Proteínas y enzimas", exp: "La geometría y distribución de cargas del sitio activo complementan al sustrato, frecuentemente con un cambio conformacional leve (ajuste inducido)." },
+      { id: 18, stem: "En una inhibición competitiva reversible, ¿qué puede ocurrir si aumenta mucho la concentración de sustrato?", opts: ["La enzima se desnaturaliza.", "El inhibidor se une covalentemente para siempre.", "La velocidad máxima disminuye necesariamente a cero.", "El sustrato puede competir con el inhibidor y reducir su efecto."], ans: "D", concept: "Inhibición competitiva", dim: "Proteínas y enzimas", exp: "Como ambos compiten por el mismo sitio activo, una alta concentración de sustrato desplaza al inhibidor y permite alcanzar la misma Vmax." },
+
+      // Dimensión 4: Energía y metabolismo
+      { id: 19, stem: "¿Por qué la hidrólisis de ATP puede impulsar procesos celulares?", opts: ["Porque el ATP contiene energía almacenada como una sustancia que se libera al romper cualquier enlace.", "Porque la variación de energía libre de la reacción puede ser negativa y acoplarse a procesos desfavorables.", "Porque el ATP eleva siempre la temperatura celular.", "Porque convierte espontáneamente cualquier reacción en irreversible."], ans: "B", concept: "ATP e hidrólisis", dim: "Energía y metabolismo", exp: "La hidrólisis de ATP a ADP + Pi tiene un ΔG muy negativo en la célula y se acopla químicamente (ej. fosforilación) a reacciones endergónicas." },
+      { id: 20, stem: "Si una reacción tiene ΔG positivo en la dirección considerada, ¿qué significa?", opts: ["Que es exergónica y espontánea en esa dirección.", "Que no puede ocurrir bajo ninguna condición.", "Que es endergónica y requiere acoplamiento o aporte energético para avanzar en esa dirección.", "Que está necesariamente en equilibrio."], ans: "C", concept: "Energía libre de Gibbs (ΔG)", dim: "Energía y metabolismo", exp: "Un ΔG > 0 indica que los productos tienen mayor energía libre que los reactivos; no ocurre espontáneamente sin acoplarse a una reacción exergónica." },
+      { id: 21, stem: "¿Cuándo puede el acoplamiento de dos reacciones hacer favorable un proceso global?", opts: ["Cuando la suma de sus ΔG es negativa.", "Cuando ambas reacciones tienen ΔG positivo.", "Cuando se elimina toda enzima del sistema.", "Cuando las dos reacciones ocurren en compartimentos distintos sin conexión."], ans: "A", concept: "Acoplamiento de reacciones", dim: "Energía y metabolismo", exp: "Los valores de ΔG son aditivos: si ΔG₁ (+14 kJ/mol) se acopla a ΔG₂ (−30.5 kJ/mol), el ΔG global (−16.5 kJ/mol) es negativo y favorable." },
+      { id: 22, stem: "En una reacción redox, ¿qué sucede con una molécula que se oxida?", opts: ["Gana protones siempre y no intercambia electrones.", "Gana electrones.", "No cambia su estado electrónico.", "Pierde electrones."], ans: "D", concept: "Oxidación y reducción", dim: "Energía y metabolismo", exp: "Oxidación implica pérdida de electrones (y energía asociada), mientras que reducción implica ganancia de electrones." },
+      { id: 23, stem: "¿Cuál es el papel general de NAD+ en muchas rutas metabólicas?", opts: ["Donar grupos fosfato directamente al ADN.", "Aceptar electrones y reducirse a NADH.", "Romper enlaces peptídicos.", "Actuar como componente estructural de la membrana."], ans: "B", concept: "NAD+/NADH", dim: "Energía y metabolismo", exp: "NAD⁺ actúa como transportador móvil de electrones: capta dos electrones y un protón (ion hidruro) convirtiéndose en NADH." },
+      { id: 24, stem: "¿Para qué sirve el gradiente electroquímico de protones en la mitocondria?", opts: ["Para degradar directamente el ADN mitocondrial.", "Para impedir el movimiento de ATP sintasa.", "Para almacenar energía potencial que puede impulsar la síntesis de ATP.", "Para convertir oxígeno en glucosa."], ans: "C", concept: "Gradiente de protones y ATP sintasa", dim: "Energía y metabolismo", exp: "La diferencia de concentración y carga de H⁺ a través de la membrana interna genera la fuerza protón-motriz que impulsa a la ATP sintasa." },
+
+      // Dimensión 5: Ácidos nucleicos
+      { id: 25, stem: "¿Cuál es la diferencia entre nucleósido y nucleótido?", opts: ["El nucleósido tiene base y azúcar; el nucleótido incluye además uno o más fosfatos.", "El nucleósido tiene fosfato y el nucleótido no.", "Son términos equivalentes.", "El nucleótido contiene aminoácidos en lugar de azúcar."], ans: "A", concept: "Nucleósido frente a nucleótido", dim: "Ácidos nucleicos", exp: "Base + pentosa = nucleósido (ej. adenosina). Nucleósido + fosfato(s) = nucleótido (ej. AMP, ADP, ATP)." },
+      { id: 26, stem: "¿Qué enlace conecta nucleótidos consecutivos en una cadena de ADN o ARN?", opts: ["Enlace peptídico entre bases.", "Puente disulfuro entre azúcares.", "Enlace glucosídico entre fosfatos.", "Enlace fosfodiéster entre el fosfato 5′ de un nucleótido y el OH 3′ del siguiente."], ans: "D", concept: "Enlace fosfodiéster", dim: "Ácidos nucleicos", exp: "El grupo fosfato une covalentemente el carbono 3′ de una pentosa con el carbono 5′ de la siguiente, formando el esqueleto azúcar-fosfato." },
+      { id: 27, stem: "¿Qué significa que una cadena de ácido nucleico tenga dirección 5′→3′?", opts: ["Que las bases solo pueden unirse en el extremo 5′.", "Que los carbonos de la pentosa y los enlaces fosfodiéster definen extremos químicos distintos.", "Que la cadena siempre forma una hélice hacia la derecha.", "Que el fosfato está unido a todas las bases."], ans: "B", concept: "Extremos 5′ y 3′", dim: "Ácidos nucleicos", exp: "Un extremo posee un grupo fosfato libre en el carbono 5′ y el opuesto un hidroxilo libre en el carbono 3′, otorgando polaridad química a la hebra." },
+      { id: 28, stem: "¿Por qué A se aparea con T en ADN y G con C?", opts: ["Porque tienen exactamente la misma masa molecular.", "Porque todas las bases se unen de forma aleatoria.", "Por la complementariedad de tamaño y patrones de donadores/aceptores de puentes de hidrógeno.", "Porque las bases se unen mediante enlaces peptídicos."], ans: "C", concept: "Complementariedad de bases", dim: "Ácidos nucleicos", exp: "Un par purina-pirimidina mantiene un ancho constante en la doble hélice y permite 2 puentes de H entre A–T y 3 entre G–C." },
+      { id: 29, stem: "¿Cuál diferencia química distingue al ARN del ADN convencional?", opts: ["El ARN tiene ribosa con 2′-OH y suele usar uracilo; el ADN tiene desoxirribosa y timina.", "El ARN contiene aminoácidos y el ADN no.", "El ADN tiene uracilo y el ARN timina.", "El ARN carece de bases nitrogenadas."], ans: "A", concept: "Diferencias ADN/ARN", dim: "Ácidos nucleicos", exp: "El ADN carece de oxígeno en el carbono 2′ (2′-desoxirribosa) y emplea timina; el ARN tiene 2′-OH en su ribosa y emplea uracilo." },
+      { id: 30, stem: "¿Por qué el ARN suele ser más susceptible a hidrólisis alcalina que el ADN?", opts: ["Porque no tiene enlaces fosfodiéster.", "Porque carece de azúcar.", "Porque todas sus bases son inestables.", "El grupo 2′-OH puede participar en una reacción intramolecular que rompe el esqueleto fosfodiéster."], ans: "D", concept: "Estabilidad química del ARN", dim: "Ácidos nucleicos", exp: "En medio básico, el 2′-OH de la ribosa se desprotona y ataca nucleofílicamente al fósforo vecino, cortando la cadena de ARN." },
+
+      // Dimensión 6: Reconocimiento y regulación
+      { id: 31, stem: "¿Qué permite que una proteína reconozca una secuencia específica de ADN?", opts: ["La complementariedad estructural y química entre superficies de unión y grupos de las bases/esqueleto.", "Que todas las proteínas se unan a cualquier secuencia con la misma afinidad.", "La formación de enlaces peptídicos con el ADN.", "La presencia obligatoria de ATP en cada base."], ans: "A", concept: "Reconocimiento proteína-ADN", dim: "Reconocimiento y regulación", exp: "Los factores de transcripción insertan motivos estructurales (como hélices α) en el surco mayor del ADN leyendo patrones químicos de las bases." },
+      { id: 32, stem: "Cuando una hormona se une a su receptor, ¿qué puede ocurrir?", opts: ["El receptor se convierte en la hormona.", "La hormona se incorpora al ADN por enlace covalente.", "La unión puede cambiar la conformación o actividad del receptor e iniciar una señal.", "El receptor deja de interactuar con cualquier molécula."], ans: "C", concept: "Hormonas y receptores", dim: "Reconocimiento y regulación", exp: "La unión ligando-receptor induce un cambio alostérico en el receptor que activa su dominio intracelular o proteínas asociadas." },
+      { id: 33, stem: "¿Qué indica una constante de disociación Kd baja para una interacción ligando-receptor?", opts: ["En general, una afinidad mayor entre ambos componentes.", "Que no existe unión.", "Que la interacción requiere siempre ATP.", "Que el ligando se degrada más rápido."], ans: "A", concept: "Afinidad y Kd", dim: "Reconocimiento y regulación", exp: "Kd = [R][L]/[RL]. Un valor bajo significa que basta una concentración muy pequeña de ligando para ocupar el 50% de los receptores." },
+      { id: 34, stem: "¿Qué caracteriza a la regulación alostérica?", opts: ["La unión irreversible del sustrato al ADN.", "La destrucción de la proteína reguladora.", "La modificación de la secuencia primaria por mutación.", "La unión de un efector en un sitio distinto del activo que modifica la actividad de la proteína."], ans: "D", concept: "Regulación alostérica", dim: "Reconocimiento y regulación", exp: "Los efectores alostéricos se unen a sitios reguladores remotos, estabilizando conformaciones activas o inactivas de la enzima o receptor." },
+      { id: 35, stem: "¿Cómo puede la fosforilación modificar la función de una proteína?", opts: ["Solo añade masa sin cambiar interacciones.", "Añade un grupo fosfato que puede alterar carga, interacciones, conformación, actividad o localización.", "Rompe necesariamente todos los enlaces peptídicos.", "Convierte la proteína en un ácido nucleico."], ans: "B", concept: "Fosforilación", dim: "Reconocimiento y regulación", exp: "El grupo fosfato introduce dos cargas negativas voluminosas, reorganizando puentes salinos internos o creando sitios de anclaje." },
+      { id: 36, stem: "Una quinasa fosforila un factor de transcripción y cambia la expresión de un gen. ¿Qué secuencia explica mejor el fenómeno?", opts: ["La quinasa cambia la secuencia de ADN del gen.", "El factor de transcripción se convierte en ARN.", "La fosforilación cambia la actividad o interacción del factor con el ADN y modifica la transcripción.", "El gen se traduce directamente en proteína sin ARN."], ans: "C", concept: "Señalización y expresión génica", dim: "Reconocimiento y regulación", exp: "La fosforilación puede permitir que el factor entre al núcleo, se dimerice o reclute a la ARN polimerasa, modulando la transcripción." }
+    ];
+
+    // =========================================================================
+    // 2. PREGUNTAS DE APROPIACIÓN (POST-TEST DE 12 SITUACIONES APLICADAS)
+    // =========================================================================
+    const FOLLOWUPS = [
+      { id: 101, stem: "Una molécula presenta una región cargada y otra hidrocarbonada extensa. ¿Qué comportamiento sería más probable en agua?", opts: ["Orientar la región polar hacia el agua y ocultar parcialmente la región apolar.", "Disolverse como si toda la molécula fuera iónica.", "Romper espontáneamente los enlaces del agua.", "No interactuar con el agua en ninguna región."], ans: "A", concept: "Anfipaticidad aplicada", dim: "Agua e interacciones", exp: "Las regiones polares interactúan favorablemente con el agua y las apolares se agrupan para minimizar la alteración de la red de puentes de H." },
+      { id: 102, stem: "Una enzima celular funciona óptimamente a pH 7. Si el medio pasa a pH 3, ¿qué cambio molecular podría explicar una caída de actividad?", opts: ["Aumento automático del número de aminoácidos.", "Cambio en la protonación de residuos del sitio activo y pérdida de interacciones necesarias.", "Conversión de la enzima en fosfolípido.", "Desaparición de todos los átomos de hidrógeno."], ans: "B", concept: "pH y actividad proteica", dim: "Agua e interacciones", exp: "A pH 3, grupos carboxilato (–COO⁻) se protonan (–COOH), perdiendo su carga negativa y rompiendo interacciones catalíticas o estructurales." },
+      { id: 103, stem: "Se digiere una proteína con una proteasa. ¿Qué producto directo se espera?", opts: ["Nucleótidos.", "Ácidos grasos.", "Péptidos más cortos y/o aminoácidos.", "Monosacáridos."], ans: "C", concept: "Hidrólisis de proteínas", dim: "Biomoléculas", exp: "Las proteasas son enzimas hidrolíticas que rompen enlaces peptídicos liberando péptidos menores y aminoácidos libres." },
+      { id: 104, stem: "Un fosfolípido se coloca en agua. ¿Qué orientación reduce más la exposición de sus colas apolares?", opts: ["Colas hacia el agua y cabezas hacia el centro.", "Todas las moléculas separadas sin organización.", "Cabezas hacia el centro y colas hacia el agua.", "Cabezas polares hacia el agua y colas apolares hacia el interior de la bicapa."], ans: "D", concept: "Organización de membranas", dim: "Biomoléculas", exp: "La bicapa lipídica maximiza las interacciones polares en ambas caras acuosas y aísla las cadenas hidrocarbonadas en el núcleo." },
+      { id: 105, stem: "Una mutación cambia un aminoácido hidrofóbico del interior de una proteína por uno cargado. ¿Qué consecuencia es plausible?", opts: ["Alteración del plegamiento por cambios en interacciones internas.", "Ninguna, porque la secuencia no afecta el plegamiento.", "Conversión directa de la proteína en ARN.", "Ruptura obligatoria de todos los enlaces peptídicos."], ans: "A", concept: "Secuencia y plegamiento", dim: "Proteínas y enzimas", exp: "Introducir una carga eléctrica en el núcleo hidrofóbico de una proteína es energéticamente desfavorable y desestabiliza su estructura terciaria." },
+      { id: 106, stem: "En presencia de un inhibidor competitivo, una enzima recupera gran parte de su velocidad al aumentar el sustrato. ¿Qué interpretación es correcta?", opts: ["El inhibidor destruyó el sitio activo.", "Sustrato e inhibidor compiten por el mismo sitio o sitios solapados.", "La enzima dejó de ser catalítica.", "El aumento de sustrato cambió el ΔG de la reacción."], ans: "B", concept: "Inhibición competitiva aplicada", dim: "Proteínas y enzimas", exp: "Por acción de masas, el exceso de sustrato ocupa los sitios activos disponibles desplazando al inhibidor reversible." },
+      { id: 107, stem: "Una ruta metabólica consume ATP para impulsar una reacción desfavorable. ¿Qué condición permite que el conjunto avance?", opts: ["La reacción desfavorable debe tener ΔG positivo muy alto.", "No importa el ΔG de ninguna reacción.", "La suma de los cambios de energía libre acoplados debe ser negativa.", "El ATP debe permanecer sin hidrolizar."], ans: "C", concept: "Acoplamiento metabólico", dim: "Energía y metabolismo", exp: "La espontaneidad del proceso acoplado depende de que ΔG_total = ΔG_desfavorable + ΔG_ATP sea menor que cero." },
+      { id: 108, stem: "Durante una ruta, NAD+ acepta electrones de un metabolito. ¿Qué ocurre con el cofactor?", opts: ["Se oxida a NADP.", "Pierde todos sus grupos fosfato.", "Se convierte en ATP.", "Se reduce a NADH."], ans: "D", concept: "Transferencia de electrones", dim: "Energía y metabolismo", exp: "Ganar electrones es reducción: NAD⁺ + 2e⁻ + H⁺ → NADH." },
+      { id: 109, stem: "Una cadena de ADN termina con un extremo 3′-OH libre. ¿Dónde se añade el siguiente nucleótido durante la elongación?", opts: ["Al grupo 3′-OH de la cadena en crecimiento.", "Al extremo 5′ mediante un enlace peptídico.", "A una base nitrogenada al azar.", "A un grupo R de un aminoácido."], ans: "A", concept: "Síntesis 5′–3′", dim: "Ácidos nucleicos", exp: "El oxígeno del 3′-OH ataca al fosfato α del desoxirribonucleósido trifosfato entrante, formando un nuevo enlace fosfodiéster." },
+      { id: 110, stem: "Una muestra contiene uracilo y ribosa. ¿Qué molécula es más probable que contenga?", opts: ["ADN bicatenario convencional.", "ARN.", "Una proteína.", "Un fosfolípido."], ans: "B", concept: "Identificación de ARN", dim: "Ácidos nucleicos", exp: "La combinación de ribosa como pentosa y uracilo como base pirimidínica identifica inequívocamente al ARN." },
+      { id: 111, stem: "Un ligando se une con alta afinidad a un receptor. ¿Qué esperas de su Kd, en comparación con otro ligando de menor afinidad?", opts: ["Una Kd mayor.", "Una Kd idéntica siempre.", "Una Kd menor.", "Kd no se relaciona con afinidad."], ans: "C", concept: "Afinidad aplicada", dim: "Reconocimiento y regulación", exp: "Una Kd menor indica que el complejo ligando-receptor se disocia poco y requiere menor concentración para saturarse." },
+      { id: 112, stem: "Una proteína reguladora se une a una molécula señal en un sitio alejado del sitio activo y cambia su actividad. ¿Qué mecanismo describe?", opts: ["Hidrólisis del ADN.", "Traducción.", "Desnaturalización completa.", "Regulación alostérica."], ans: "D", concept: "Alosterismo aplicado", dim: "Reconocimiento y regulación", exp: "La transmisión de un cambio conformacional desde un sitio regulador hacia el sitio activo define la regulación alostérica." }
+    ];
+
+    // =========================================================================
+    // 3. CONTENIDO EDUCATIVO PROFUNDO POR DIMENSIÓN (36 CONCEPTOS + DIAGRAMAS)
+    // =========================================================================
+    const DIMS = [
+      {
+        name: "Agua e interacciones",
+        title: "Agua, interacciones químicas y condiciones celulares",
+        desc: "Cómo la polaridad del agua, los puentes de hidrógeno, el efecto hidrofóbico, el pH y las cargas condicionan la estructura de las biomoléculas.",
+        intro: "Más del 70% de la masa celular es agua. La estructura tridimensional de las proteínas, la estabilidad de la doble hélice de ADN y el ensamblaje de las membranas no dependen principalmente de enlaces covalentes fuertes, sino de millones de interacciones débiles mediadas o moduladas por el entorno acuoso.",
+        tip: "Si cambias el pH del medio, no cambias la secuencia de aminoácidos de una proteína, pero sí modificas la protonación de sus cadenas laterales y, con ello, las atracciones electrostáticas que sostienen su forma activa.",
+        diagramCaption: "Esquema 1: Geometría angular de la molécula de agua (104.5°), distribución parcial de cargas (δ− / δ+) y puente de hidrógeno entre un donador y un aceptor.",
+        svg: `<svg viewBox="0 0 680 190" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+          <rect width="680" height="190" rx="8" fill="#f8faf6"/>
+          <!-- Molécula 1 -->
+          <circle cx="150" cy="95" r="26" fill="#d97835"/>
+          <text x="150" y="100" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold" font-size="15">O (δ−)</text>
+          <line x1="170" y1="80" x2="215" y2="52" stroke="#173c32" stroke-width="4"/>
+          <circle cx="225" cy="46" r="17" fill="#47785d"/>
+          <text x="225" y="51" text-anchor="middle" fill="#fff" font-family="Arial" font-size="12">H (δ+)</text>
+          <line x1="170" y1="110" x2="215" y2="140" stroke="#173c32" stroke-width="4"/>
+          <circle cx="225" cy="146" r="17" fill="#47785d"/>
+          <text x="225" y="151" text-anchor="middle" fill="#fff" font-family="Arial" font-size="12">H (δ+)</text>
+          <text x="90" y="100" text-anchor="end" fill="#5d6961" font-family="monospace" font-size="11">Ángulo ~104.5°</text>
+          <!-- Puente de hidrógeno -->
+          <line x1="245" y1="46" x2="355" y2="46" stroke="#d97835" stroke-width="3" stroke-dasharray="6,5"/>
+          <text x="300" y="32" text-anchor="middle" fill="#b95e20" font-family="monospace" font-weight="bold" font-size="11">PUENTE DE HIDRÓGENO</text>
+          <!-- Molécula 2 -->
+          <circle cx="385" cy="46" r="24" fill="#173c32"/>
+          <text x="385" y="51" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold" font-size="14">O (δ−)</text>
+          <line x1="406" y1="36" x2="450" y2="22" stroke="#173c32" stroke-width="3"/>
+          <circle cx="460" cy="20" r="14" fill="#47785d"/>
+          <text x="460" y="24" text-anchor="middle" fill="#fff" font-family="Arial" font-size="11">H</text>
+          <line x1="405" y1="58" x2="445" y2="85" stroke="#173c32" stroke-width="3"/>
+          <circle cx="455" cy="92" r="14" fill="#47785d"/>
+          <text x="455" y="96" text-anchor="middle" fill="#fff" font-family="Arial" font-size="11">H</text>
+          <!-- Leyenda lateral -->
+          <rect x="495" y="110" width="165" height="62" rx="5" fill="#e9eee3" stroke="#cbd2c5"/>
+          <text x="506" y="130" fill="#173c32" font-family="Arial" font-weight="bold" font-size="11">Interacción no covalente</text>
+          <text x="506" y="146" fill="#202b25" font-family="Arial" font-size="11">• Donador: H unido a O o N</text>
+          <text x="506" y="161" fill="#202b25" font-family="Arial" font-size="11">• Aceptor: O o N con pares libres</text>
+        </svg>`,
+        concepts: [
+          {
+            name: "Polaridad y geometría del agua",
+            explanation: "En el agua (H₂O), el átomo de oxígeno es mucho más electronegativo que los átomos de hidrógeno, atrayendo hacia sí los electrones compartidos. Esto crea una densidad de carga parcial negativa (δ−) sobre el oxígeno y positiva (δ+) sobre cada hidrógeno. Debido a los dos pares de electrones no enlazantes del oxígeno, la molécula adopta una geometría angular (~104.5°). Si fuera lineal, los dipolos opuestos se anularían; al ser angular, posee un momento dipolar neto permanente.",
+            example: "Gracias a su polaridad, el agua forma capas de solvatación alrededor de iones fisiológicos (Na⁺, K⁺, Cl⁻) y moléculas polares (glucosa, aminoácidos), manteniéndolos disueltos y disponibles en el citosol."
+          },
+          {
+            name: "Puentes de hidrógeno",
+            explanation: "Un puente de hidrógeno es una atracción electrostática direccional entre un átomo de hidrógeno unido covalentemente a un átomo muy electronegativo (donador: –OH o –NH) y otro átomo electronegativo que posee pares de electrones libres (aceptor: O o N). Aunque individualmente son ~20 veces más débiles que un enlace covalente, en conjunto aportan enorme estabilidad estructural y permiten reversibilidad rápida.",
+            example: "Los puentes de hidrógeno mantienen unidas las dos hebras complementarias del ADN (A=T con 2 puentes; G≡C con 3 puentes) y estabilizan las hélices α y láminas β de las proteínas."
+          },
+          {
+            name: "Efecto hidrofóbico",
+            explanation: "Las moléculas apolares (como cadenas hidrocarbonadas) no pueden formar puentes de hidrógeno con el agua. Cuando se dispersan en agua, las moléculas de agua vecinas se ven obligadas a organizarse en estructuras rígidas tipo 'jaula' alrededor de ellas, lo que disminuye la entropía (desorden) del sistema. Al agruparse entre sí las regiones apolares, se minimiza la superficie expuesta y se liberan moléculas de agua, aumentando la entropía total.",
+            example: "El efecto hidrofóbico es la principal fuerza impulsora del plegamiento inicial de proteínas globulares (ocultando aminoácidos apolares en su interior) y del autoensamblaje de las bicapas lipídicas."
+          },
+          {
+            name: "pH y protonación",
+            explanation: "El pH mide la concentración de protones libres (H⁺) en una disolución: pH = −log[H⁺]. Muchas biomoléculas poseen grupos ácidos débiles (como el grupo carboxilo –COOH) o básicos débiles (como el grupo amino –NH₂) cuyo estado de protonación depende del pH del entorno y de su constante pKa. Ganar o perder un H⁺ altera la carga eléctrica neta del grupo.",
+            example: "En la hemoglobina, una ligera disminución del pH en tejidos metabólicamente activos protona residuos específicos de histidina, estabilizando la conformación que libera oxígeno (Efecto Bohr)."
+          },
+          {
+            name: "Sistemas amortiguadores",
+            explanation: "Un sistema amortiguador o buffer consiste en una mezcla de un ácido débil (donador de H⁺) y su base conjugada (aceptora de H⁺) en equilibrio. Si entra ácido al medio, la base conjugada captura los H⁺ extra; si entra base, el ácido débil libera H⁺. Esto mantiene el pH intracelular estrechamente regulado alrededor de 7.2–7.4.",
+            example: "El sistema bicarbonato (H₂CO₃ / HCO₃⁻) mantiene el pH sanguíneo cerca de 7.4, mientras que el sistema fosfato (H₂PO₄⁻ / HPO₄²⁻) amortigua el interior del citoplasma."
+          },
+          {
+            name: "Interacciones electrostáticas",
+            explanation: "Las atracciones entre grupos químicos con cargas formales opuestas (puentes salinos o interacciones iónicas) ocurren entre cadenas laterales ionizadas, iones metálicos o grupos fosfato. Su fuerza disminuye con la distancia y depende de la constante dieléctrica del medio (son más fuertes en el interior proteico poco hidratado que en la superficie expuesta al agua).",
+            example: "A pH fisiológico, la cadena lateral cargada negativamente del glutamato o aspartato (–COO⁻) forma puentes salinos con la lisina o arginina cargada positivamente (–NH₃⁺), estabilizando complejos proteicos."
+          }
+        ],
+        check: {
+          q: "Si una mutación en el interior hidrofóbico de una proteína sustituye una leucina (apolar) por un ácido aspártico (cargado negativamente a pH 7), ¿qué ocurrirá con mayor probabilidad?",
+          opts: ["La proteína será más estable porque formará enlaces covalentes con el agua.", "Se desestabilizará el plegamiento tridimensional al introducir una carga en un núcleo apolar.", "Los enlaces peptídicos se hidrolizarán espontáneamente."],
+          ans: 1,
+          exp: "Correcto. Ocultar un grupo cargado en el núcleo hidrofóbico sin una pareja de carga opuesta es termodinámicamente desfavorable y altera el plegamiento nativo."
+        }
+      },
+
+      {
+        name: "Biomoléculas",
+        title: "Biomoléculas y estructura molecular",
+        desc: "Relaciona las unidades químicas de proteínas, ácidos nucleicos y lípidos con los enlaces y propiedades que forman estructuras biológicas.",
+        intro: "La célula construye macromoléculas gigantescas ensamblando bloques modulares simples mediante reacciones de condensación, y las recicla mediante hidrólisis. Comprender la química de aminoácidos, nucleótidos y fosfolípidos permite entender cómo emergen la catálisis, la herencia y la compartimentalización.",
+        tip: "Una proteína no es una simple mezcla de aminoácidos: es una secuencia lineal precisa unida por enlaces peptídicos. El orden de los grupos R dicta cómo se pliega y qué función cumple.",
+        diagramCaption: "Esquema 2: Formación del enlace peptídico por condensación (liberación de H₂O) entre el grupo carboxilo de un aminoácido y el amino del siguiente.",
+        svg: `<svg viewBox="0 0 680 185" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+          <rect width="680" height="185" rx="8" fill="#f8faf6"/>
+          <!-- Aminoácido 1 -->
+          <rect x="24" y="35" width="195" height="110" rx="6" fill="#e9eee3" stroke="#b9c9ae"/>
+          <text x="121" y="55" text-anchor="middle" fill="#173c32" font-family="monospace" font-weight="bold" font-size="11">AMINOÁCIDO 1</text>
+          <text x="121" y="92" text-anchor="middle" fill="#202b25" font-family="Arial" font-size="14">H₂N — CH(R₁) — <tspan fill="#d97835" font-weight="bold">COOH</tspan></text>
+          <text x="121" y="125" text-anchor="middle" fill="#5d6961" font-family="Arial" font-size="11">Grupo carboxilo reactivo</text>
+          <!-- Flecha reacción -->
+          <line x1="230" y1="90" x2="325" y2="90" stroke="#173c32" stroke-width="2.5"/>
+          <polygon points="325,85 335,90 325,95" fill="#173c32"/>
+          <text x="280" y="75" text-anchor="middle" fill="#173c32" font-family="monospace" font-size="10">CONDENSACIÓN</text>
+          <text x="280" y="112" text-anchor="middle" fill="#a84c3e" font-family="Arial" font-weight="bold" font-size="12">− H₂O</text>
+          <!-- Dipéptido -->
+          <rect x="348" y="35" width="308" height="110" rx="6" fill="#fffdf7" stroke="#47785d" stroke-width="1.5"/>
+          <text x="502" y="55" text-anchor="middle" fill="#173c32" font-family="monospace" font-weight="bold" font-size="11">ENLACE PEPTÍDICO (AMIDA)</text>
+          <text x="502" y="92" text-anchor="middle" fill="#202b25" font-family="Arial" font-size="14">H₂N — CH(R₁) — <tspan fill="#d97835" font-weight="bold">CO—NH</tspan> — CH(R₂) — COOH</text>
+          <rect x="462" y="104" width="80" height="22" rx="4" fill="#fbf2e9" stroke="#d97835"/>
+          <text x="502" y="119" text-anchor="middle" fill="#b95e20" font-family="monospace" font-size="10">Covalente plano</text>
+        </svg>`,
+        concepts: [
+          {
+            name: "Monómeros y polímeros",
+            explanation: "Las macromoléculas biológicas (proteínas, ácidos nucleicos, polisacáridos) son polímeros formados por la repetición covalente de subunidades llamadas monómeros. Mientras los polisacáridos suelen tener monómeros repetitivos para almacenamiento o soporte, las proteínas y los ácidos nucleicos son polímeros informacionales cuya secuencia específica codifica funciones biológicas.",
+            example: "Los aminoácidos son los monómeros de los polipéptidos; los nucleótidos son los monómeros del ADN y ARN; y los monosacáridos como la glucosa forman polímeros como el glucógeno."
+          },
+          {
+            name: "Aminoácidos y enlace peptídico",
+            explanation: "Cada aminoácido posee un carbono central (Cα) unido a un grupo amino (–NH₂), un grupo carboxilo (–COOH), un hidrógeno y una cadena lateral (R). El enlace peptídico es un enlace covalente tipo amida que une el carbono del grupo carboxilo de un aminoácido con el nitrógeno del grupo amino del siguiente, dejando siempre un extremo N-terminal y un extremo C-terminal.",
+            example: "En el ribosoma, la actividad peptidil transferasa cataliza la formación secuencial de enlaces peptídicos durante la traducción del ARN mensajero."
+          },
+          {
+            name: "Condensación e hidrólisis",
+            explanation: "La condensación (o síntesis por deshidratación) une dos monómeros eliminando los elementos de una molécula de agua (–OH de un monómero y –H del otro). La hidrólisis es el proceso inverso: utiliza una molécula de agua para romper un enlace covalente y liberar los monómeros constitutivos.",
+            example: "Durante la digestión celular en los lisosomas, enzimas hidrolíticas (proteasas, nucleasas, lipasas) rompen macromoléculas mediante hidrólisis para reutilizar sus monómeros."
+          },
+          {
+            name: "Cadena lateral R",
+            explanation: "Los 20 aminoácidos estándar comparten exactamente el mismo esqueleto peptídico, pero difieren en su grupo R. Según la química de R, los aminoácidos se clasifican en apolares/hidrofóbicos (ej. valina, leucina), polares sin carga (ej. serina, glutamina), ácidos/negativos (aspartato, glutamato) y básicos/positivos (lisina, arginina, histidina).",
+            example: "La cisteína posee un grupo tiol (–SH) en su cadena R que puede oxidarse con otra cisteína formando un puente disulfuro covalente (–S–S–), crucial para estabilizar proteínas extracelulares como los anticuerpos."
+          },
+          {
+            name: "Nucleósidos y nucleótidos",
+            explanation: "Un nucleótido está compuesto por tres elementos: (1) una base nitrogenada (purina: A, G; o pirimidina: C, T, U), (2) un azúcar pentosa (ribosa o desoxirribosa) y (3) uno, dos o tres grupos fosfato unidos al carbono 5′ del azúcar. Si se eliminan los grupos fosfato, la molécula restante (base + pentosa) se denomina nucleósido.",
+            example: "La adenosina es un nucleósido; al añadir tres fosfatos se convierte en adenosín trifosfato (ATP), que actúa tanto como precursor para sintetizar ARN como moneda energética celular."
+          },
+          {
+            name: "Fosfolípidos anfipáticos",
+            explanation: "Los fosfolípidos no forman polímeros covalentes, sino agregados supramoleculares. Están formados por una cabeza polar hidrofílica (glicerol, grupo fosfato y un alcohol polar como la colina) unida a dos colas hidrofóbicas de ácidos grasos. Esta doble naturaleza química se llama anfipaticidad.",
+            example: "En el entorno acuoso de la célula, los fosfolípidos se organizan espontáneamente en bicapas lipídicas que constituyen la matriz fluida y semipermeable de la membrana plasmática."
+          }
+        ],
+        check: {
+          q: "¿Qué ocurre químicamente cuando una proteasa degrada un polipéptido en aminoácidos libres?",
+          opts: ["Se eliminan moléculas de agua por condensación.", "Se consumen moléculas de agua para romper los enlaces peptídicos mediante hidrólisis.", "Se transforman los grupos R en bases nitrogenadas."],
+          ans: 1,
+          exp: "Exacto. La ruptura de enlaces peptídicos requiere incorporar una molécula de agua por cada enlace escindido (reacción de hidrólisis)."
+        }
+      },
+
+      {
+        name: "Proteínas y enzimas",
+        title: "Proteínas y actividad enzimática",
+        desc: "Comprende cómo la secuencia y el plegamiento generan sitios activos catalíticos y cómo temperatura, pH e inhibidores regulan su velocidad.",
+        intro: "Las proteínas son las ejecutoras moleculares de la célula. Entre ellas, las enzimas aceleran reacciones bioquímicas en factores de millones de veces, haciendo posible la vida a temperaturas fisiológicas. Su poder catalítico depende por completo de su arquitectura tridimensional.",
+        tip: "Una enzima acelera una reacción sin alterar su ΔG ni el equilibrio final. Piensa en un túnel que atraviesa una montaña: reduce la altura que debes escalar (energía de activación), pero no cambia la altitud del punto de partida ni del destino.",
+        diagramCaption: "Esquema 3: Perfil energético de una reacción. La enzima disminuye la energía de activación (Ea) estabilizando el estado de transición, sin modificar el ΔG neto.",
+        svg: `<svg viewBox="0 0 680 195" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+          <rect width="680" height="195" rx="8" fill="#f8faf6"/>
+          <!-- Ejes -->
+          <line x1="70" y1="25" x2="70" y2="165" stroke="#173c32" stroke-width="2"/>
+          <line x1="70" y1="165" x2="520" y2="165" stroke="#173c32" stroke-width="2"/>
+          <text x="25" y="100" transform="rotate(-90 25,100)" text-anchor="middle" fill="#173c32" font-family="monospace" font-size="11">ENERGÍA LIBRE (G)</text>
+          <text x="295" y="183" text-anchor="middle" fill="#173c32" font-family="monospace" font-size="11">PROGRESO DE LA REACCIÓN →</text>
+          <!-- Curva sin enzima -->
+          <path d="M 85 95 C 160 95, 200 28, 260 28 C 320 28, 355 140, 480 140" fill="none" stroke="#a84c3e" stroke-width="3" stroke-dasharray="6,4"/>
+          <!-- Curva con enzima -->
+          <path d="M 85 95 C 160 95, 210 68, 260 68 C 310 68, 355 140, 480 140" fill="none" stroke="#173c32" stroke-width="3.5"/>
+          <!-- Líneas de referencia -->
+          <line x1="85" y1="95" x2="310" y2="95" stroke="#cbd2c5" stroke-dasharray="3,3"/>
+          <line x1="260" y1="28" x2="260" y2="95" stroke="#a84c3e" stroke-width="1.5"/>
+          <text x="270" y="45" fill="#a84c3e" font-family="Arial" font-weight="bold" font-size="11">Ea sin enzima</text>
+          <text x="260" y="84" text-anchor="middle" fill="#173c32" font-family="Arial" font-weight="bold" font-size="11">Ea con enzima</text>
+          <!-- ΔG -->
+          <line x1="440" y1="95" x2="440" y2="140" stroke="#47785d" stroke-width="2"/>
+          <text x="450" y="122" fill="#47785d" font-family="Arial" font-weight="bold" font-size="12">ΔG (invariable)</text>
+          <!-- Etiquetas S y P -->
+          <text x="115" y="87" fill="#202b25" font-family="Arial" font-weight="bold" font-size="12">Sustratos</text>
+          <text x="430" y="155" fill="#202b25" font-family="Arial" font-weight="bold" font-size="12">Productos</text>
+          <!-- Leyenda -->
+          <rect x="505" y="25" width="155" height="65" rx="5" fill="#fffdf7" stroke="#cbd2c5"/>
+          <line x1="515" y1="45" x2="540" y2="45" stroke="#a84c3e" stroke-width="3" stroke-dasharray="5,3"/>
+          <text x="546" y="49" fill="#202b25" font-family="Arial" font-size="11">Sin catalizador</text>
+          <line x1="515" y1="70" x2="540" y2="70" stroke="#173c32" stroke-width="3"/>
+          <text x="546" y="74" fill="#202b25" font-family="Arial" font-size="11">Con enzima</text>
+        </svg>`,
+        concepts: [
+          {
+            name: "Estructura primaria y plegamiento",
+            explanation: "La estructura de una proteína se organiza en cuatro niveles jerárquicos: primaria (secuencia lineal de aminoácidos), secundaria (plegamientos locales regulares como hélices α y láminas β estabilizados por puentes de hidrógeno del esqueleto), terciaria (plegamiento tridimensional global de toda la cadena impulsado por interacciones entre grupos R) y cuaternaria (ensamblaje de varias subunidades polipeptídicas).",
+            example: "En la anemia falciforme, el cambio de un solo aminoácido en la estructura primaria de la β-globina (glutamato por valina) crea un parche hidrofóbico superficial que hace que las moléculas de hemoglobina se polimericen."
+          },
+          {
+            name: "Desnaturalización",
+            explanation: "La desnaturalización es la pérdida de la conformación tridimensional nativa de una proteína debido a factores físicos o químicos como calor extremo, pH ácido/básico extremo o agentes caotrópicos. Se rompen las interacciones débiles (puentes de hidrógeno, interacciones hidrofóbicas y puentes salinos) que mantienen las estructuras secundaria, terciaria y cuaternaria, sin que se rompan los enlaces peptídicos de la estructura primaria.",
+            example: "Cuando una célula sufre estrés térmico (fiebre alta), sus proteínas comienzan a desplegarse y agregarse; las proteínas chaperonas (como Hsp70) ayudan a replegarlas para evitar la muerte celular."
+          },
+          {
+            name: "Sitio activo y sustrato",
+            explanation: "El sitio activo es una región tridimensional específica de la enzima, formada por aminoácidos que pueden estar distantes en la secuencia primaria pero quedan juntos tras el plegamiento. Allí se une el sustrato mediante interacciones no covalentes transitorias y los residuos catalíticos facilitan la ruptura y formación de enlaces.",
+            example: "En la quimotripsina (una proteasa digestiva), tres residuos específicos (Serina-195, Histidina-57 y Aspartato-102) forman una 'tríada catalítica' en el sitio activo para cortar enlaces peptídicos."
+          },
+          {
+            name: "Energía de activación",
+            explanation: "Incluso las reacciones termodinámicamente favorables requieren superar una barrera energética inicial llamada energía de activación (Ea) para alcanzar el estado de transición inestable. Las enzimas aceleran la velocidad de reacción al estabilizar dicho estado de transición y reducir la Ea, sin modificar la energía libre de reactivos ni productos (ΔG permanece igual).",
+            example: "La anhidrasa carbónica hidrata el CO₂ en los glóbulos rojos un millón de veces por segundo reduciendo la barrera de activación, permitiendo el transporte rápido de CO₂ hacia los pulmones."
+          },
+          {
+            name: "Especificidad y ajuste inducido",
+            explanation: "Las enzimas discriminan con alta precisión entre moléculas muy similares gracias a la complementariedad geométrica y química de su sitio activo. Según el modelo de ajuste inducido, el sitio activo no es un molde rígido: al unirse el sustrato, la enzima experimenta un ligero cambio conformacional que abraza al sustrato y alinea los grupos catalíticos.",
+            example: "La hexoquinasa cierra sus dos lóbulos alrededor de la glucosa al unirse (ajuste inducido), excluyendo moléculas de agua del sitio activo para evitar que el ATP se hidrolice inútilmente."
+          },
+          {
+            name: "Inhibición competitiva",
+            explanation: "Un inhibidor competitivo reversible tiene una estructura química parecida a la del sustrato natural y compite con él por unirse al sitio activo de la enzima. Mientras el inhibidor ocupa el sitio activo, la enzima no puede catalizar la reacción. Sin embargo, al aumentar suficientemente la concentración de sustrato, este desplaza al inhibidor y la enzima puede alcanzar su velocidad máxima (Vmax).",
+            example: "Las estatinas (fármacos para reducir el colesterol) actúan como inhibidores competitivos de la enzima HMG-CoA reductasa al imitar la estructura de su sustrato natural."
+          }
+        ],
+        check: {
+          q: "Durante una reacción enzimática en presencia de un inhibidor competitivo reversible, ¿qué ocurre si duplicamos o triplicamos la concentración de sustrato?",
+          opts: ["La enzima se desnaturaliza permanentemente.", "El sustrato desplaza al inhibidor del sitio activo y la velocidad de reacción vuelve a aumentar.", "El ΔG de la reacción se vuelve más negativo."],
+          ans: 1,
+          exp: "Correcto. Debido a que sustrato e inhibidor compiten reversiblemente por el mismo sitio activo, elevar la concentración de sustrato supera el bloqueo."
+        }
+      },
+
+      {
+        name: "Energía y metabolismo",
+        title: "Energía y metabolismo celular",
+        desc: "Interpreta ΔG, reacciones redox, ATP, coenzimas y gradientes electroquímicos como componentes conectados del flujo energético celular.",
+        intro: "Las células son sistemas abiertos que mantienen su complejo orden molecular consumiendo energía libre continuamente. El metabolismo no funciona mediante reacciones aisladas, sino acoplando procesos que liberan energía (exergónicos) con procesos biosintéticos o de transporte que la requieren (endergónicos).",
+        tip: "La célula no 'rompe un enlace mágico' para obtener energía de la nada: acopla la hidrólisis del ATP (que tiene ΔG muy negativo en condiciones celulares) mediante intermediarios fosforilados para hacer favorable una reacción que por sí sola no ocurriría.",
+        diagramCaption: "Esquema 4: Acoplamiento energético mediante ATP. La suma de un proceso endergónico (ΔG > 0) con la hidrólisis de ATP (ΔG < 0) produce un proceso global favorable (ΔG_total < 0).",
+        svg: `<svg viewBox="0 0 680 185" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+          <rect width="680" height="185" rx="8" fill="#f8faf6"/>
+          <!-- Caja 1 -->
+          <rect x="25" y="30" width="190" height="120" rx="6" fill="#fdf7f6" stroke="#e2b8b2"/>
+          <text x="120" y="52" text-anchor="middle" fill="#a84c3e" font-family="monospace" font-weight="bold" font-size="11">REACCIÓN ENDERGÓNICA</text>
+          <text x="120" y="82" text-anchor="middle" fill="#202b25" font-family="Arial" font-weight="bold" font-size="13">Glutamato + NH₃ → Glutamina</text>
+          <text x="120" y="110" text-anchor="middle" fill="#a84c3e" font-family="Arial" font-weight="bold" font-size="14">ΔG₁ = +14.2 kJ/mol</text>
+          <text x="120" y="132" text-anchor="middle" fill="#5d6961" font-family="Arial" font-size="11">(No espontánea por sí sola)</text>
+          <!-- Signo + -->
+          <text x="235" y="96" text-anchor="middle" fill="#173c32" font-family="Arial" font-weight="bold" font-size="24">+</text>
+          <!-- Caja 2 -->
+          <rect x="255" y="30" width="190" height="120" rx="6" fill="#e9eee3" stroke="#b9c9ae"/>
+          <text x="350" y="52" text-anchor="middle" fill="#173c32" font-family="monospace" font-weight="bold" font-size="11">HIDRÓLISIS DE ATP</text>
+          <text x="350" y="82" text-anchor="middle" fill="#202b25" font-family="Arial" font-weight="bold" font-size="13">ATP + H₂O → ADP + Pi</text>
+          <text x="350" y="110" text-anchor="middle" fill="#173c32" font-family="Arial" font-weight="bold" font-size="14">ΔG₂ = −30.5 kJ/mol</text>
+          <text x="350" y="132" text-anchor="middle" fill="#5d6961" font-family="Arial" font-size="11">(Exergónica y acoplable)</text>
+          <!-- Signo = -->
+          <text x="465" y="96" text-anchor="middle" fill="#173c32" font-family="Arial" font-weight="bold" font-size="24">=</text>
+          <!-- Caja 3 -->
+          <rect x="485" y="30" width="170" height="120" rx="6" fill="#fffdf7" stroke="#d97835" stroke-width="2"/>
+          <text x="570" y="52" text-anchor="middle" fill="#d97835" font-family="monospace" font-weight="bold" font-size="11">PROCESO ACOPLADO</text>
+          <text x="570" y="82" text-anchor="middle" fill="#202b25" font-family="Arial" font-weight="bold" font-size="13">Síntesis favorable</text>
+          <text x="570" y="110" text-anchor="middle" fill="#173c32" font-family="Arial" font-weight="bold" font-size="15">ΔG_total = −16.3 kJ/mol</text>
+          <text x="570" y="132" text-anchor="middle" fill="#47785d" font-family="Arial" font-weight="bold" font-size="11">✓ Avanza en la célula</text>
+        </svg>`,
+        concepts: [
+          {
+            name: "ATP e hidrólisis",
+            explanation: "El adenosín trifosfato (ATP) posee tres grupos fosfato cargados negativamente que se repelen electrostáticamente entre sí. Al hidrolizarse el enlace fosfoanhídrido terminal (ATP + H₂O → ADP + Pi), se alivia esta repulsión y los productos se estabilizan por resonancia e hidratación, liberando una cantidad sustancial de energía libre (ΔG ≈ −30.5 kJ/mol estándar, y aún más negativo en condiciones celulares).",
+            example: "La bomba Na⁺/K⁺ ATPasa de la membrana plasmática transfiere el fosfato terminal del ATP a uno de sus propios residuos de aspartato, induciendo el cambio conformacional que expulsa 3 Na⁺ e introduce 2 K⁺."
+          },
+          {
+            name: "Energía libre de Gibbs (ΔG)",
+            explanation: "El cambio de energía libre de Gibbs (ΔG) indica si una reacción química puede ocurrir espontáneamente en unas condiciones dadas de temperatura y concentración. Si ΔG < 0, la reacción es exergónica (libera energía libre y tiende a avanzar hacia productos). Si ΔG > 0, es endergónica (requiere aporte energético para avanzar). Si ΔG = 0, el sistema está en equilibrio.",
+            example: "En la glucólisis, varias reacciones tienen ΔG cercano a cero y son fácilmente reversibles según las concentraciones de sustrato, mientras que pasos como la fosfofructoquinasa tienen ΔG muy negativo y actúan como puntos de control."
+          },
+          {
+            name: "Acoplamiento de reacciones",
+            explanation: "Una célula logra impulsar reacciones endergónicas (ΔG > 0) conectándolas químicamente mediante una enzima común con una reacción fuertemente exergónica (ΔG < 0), como la hidrólisis de ATP. Debido a que ΔG es una función de estado aditiva, si la suma de ambos ΔG es negativa, el proceso acoplado global ocurre espontáneamente.",
+            example: "La síntesis de glutamina a partir de glutamato y amonio es endergónica (+14.2 kJ/mol), pero la glutamina sintetasa la acopla a la hidrólisis de ATP (−30.5 kJ/mol) formando un intermediario glutamil-fosfato, logrando un ΔG neto de −16.3 kJ/mol."
+          },
+          {
+            name: "Oxidación y reducción",
+            explanation: "Las reacciones redox implican la transferencia de electrones entre moléculas. La oxidación es la pérdida de electrones (en biología suele acompañarse de pérdida de átomos de hidrógeno o ganancia de oxígeno), mientras que la reducción es la ganancia de electrones. Siempre que una molécula se oxida, otra debe reducirse simultáneamente.",
+            example: "Durante la respiración celular, los átomos de carbono de la glucosa (C₆H₁₂O₆) se oxidan progresivamente hasta convertirse en CO₂, mientras que el oxígeno molecular (O₂) se reduce a H₂O."
+          },
+          {
+            name: "NAD+/NADH",
+            explanation: "En lugar de transferir electrones directamente al oxígeno en un solo paso explosivo, las células extraen electrones en etapas controladas mediante coenzimas transportadoras como NAD⁺ (nicotinamida adenín dinucleótido). Al aceptar dos electrones y un protón (ion hidruro, H⁻) de un sustrato que se oxida, el NAD⁺ se reduce a NADH, almacenando poder reductor.",
+            example: "En el ciclo de Krebs, las deshidrogenasas reducen NAD⁺ a NADH; luego el NADH entrega esos electrones de alta energía al Complejo I de la cadena transportadora mitocondrial."
+          },
+          {
+            name: "Gradiente de protones y ATP sintasa",
+            explanation: "El transporte de electrones a lo largo de la membrana mitocondrial interna (o tilacoidal en cloroplastos) impulsa el bombeo de protones (H⁺) hacia un lado de la membrana. Esto crea un gradiente electroquímico (diferencia de pH y de voltaje) llamado fuerza protón-motriz. El retorno de los H⁺ a través de la enzima rotatoria ATP sintasa impulsa mecánicamente la fosforilación de ADP a ATP.",
+            example: "Si se añade un desacoplante químico (como el dinitrofenol) que hace permeable la membrana a los protones, el gradiente se disipa en forma de calor y la ATP sintasa detiene la producción de ATP."
+          }
+        ],
+        check: {
+          q: "Si una reacción biosintética tiene un ΔG de +18 kJ/mol y se acopla a la hidrólisis de una molécula de ATP (ΔG = −30.5 kJ/mol), ¿cuál será el ΔG global y qué ocurrirá?",
+          opts: ["ΔG = +48.5 kJ/mol; la reacción se detendrá.", "ΔG = −12.5 kJ/mol; el proceso acoplado será termodinámicamente favorable.", "ΔG = 0 kJ/mol; entrará en equilibrio estático."],
+          ans: 1,
+          exp: "Correcto. +18 kJ/mol + (−30.5 kJ/mol) = −12.5 kJ/mol. Al ser negativo, el proceso acoplado avanza."
+        }
+      },
+
+      {
+        name: "Ácidos nucleicos",
+        title: "Información genética y ácidos nucleicos",
+        desc: "Reconoce la química de nucleótidos, enlaces fosfodiéster, direccionalidad 5′→3′ y complementariedad para entender replicación y transcripción.",
+        intro: "El ADN y el ARN son polímeros lineales diseñados para almacenar, copiar y expresar información biológica. Cada detalle de su arquitectura molecular —desde la ausencia de un grupo hidroxilo en 2′ del ADN hasta los puentes de hidrógeno entre bases— explica cómo se hereda y traduce el genoma.",
+        tip: "La dirección 5′→3′ no es una regla arbitraria de los libros de texto: proviene de los carbonos numerados del anillo de pentosa y de la química del ataque nucleofílico del extremo 3′-OH sobre el trifosfato entrante.",
+        diagramCaption: "Esquema 5: Estructura de un nucleótido, enlace fosfodiéster 3′–5′ y polaridad direccional de una cadena de ácido nucleico.",
+        svg: `<svg viewBox="0 0 680 205" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+          <rect width="680" height="205" rx="8" fill="#f8faf6"/>
+          <!-- Extremo 5' -->
+          <circle cx="95" cy="40" r="16" fill="#d97835"/>
+          <text x="95" y="45" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold" font-size="12">5′ P</text>
+          <line x1="95" y1="56" x2="95" y2="75" stroke="#173c32" stroke-width="2.5"/>
+          <!-- Pentosa 1 -->
+          <polygon points="95,75 125,95 113,128 77,128 65,95" fill="#e9eee3" stroke="#173c32" stroke-width="2"/>
+          <text x="95" y="108" text-anchor="middle" fill="#173c32" font-family="Arial" font-weight="bold" font-size="11">Pentosa</text>
+          <line x1="125" y1="95" x2="175" y2="95" stroke="#173c32" stroke-width="2"/>
+          <rect x="175" y="80" width="75" height="30" rx="4" fill="#47785d"/>
+          <text x="212" y="99" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold" font-size="12">Base 1 (A)</text>
+          <!-- Enlace fosfodiéster -->
+          <line x1="113" y1="128" x2="113" y2="145" stroke="#173c32" stroke-width="2.5"/>
+          <circle cx="113" cy="155" r="14" fill="#d97835"/>
+          <text x="113" y="159" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold" font-size="11">PO₄</text>
+          <text x="135" y="159" fill="#b95e20" font-family="monospace" font-weight="bold" font-size="11">← Enlace fosfodiéster (3′→5′)</text>
+          <!-- Flecha dirección -->
+          <line x1="35" y1="35" x2="35" y2="175" stroke="#173c32" stroke-width="2"/>
+          <polygon points="30,175 40,175 35,185" fill="#173c32"/>
+          <text x="24" y="105" transform="rotate(-90 24,105)" text-anchor="middle" fill="#173c32" font-family="monospace" font-weight="bold" font-size="11">DIRECCIÓN 5′ → 3′</text>
+          <!-- Panel comparativo ADN vs ARN -->
+          <rect x="370" y="25" width="285" height="155" rx="6" fill="#fffdf7" stroke="#cbd2c5"/>
+          <text x="386" y="48" fill="#173c32" font-family="monospace" font-weight="bold" font-size="11">DIFERENCIAS QUÍMICAS CLAVE</text>
+          <text x="386" y="72" fill="#173c32" font-family="Arial" font-weight="bold" font-size="12">ADN (Almacenamiento estable):</text>
+          <text x="386" y="90" fill="#202b25" font-family="Arial" font-size="12">• Azúcar: 2′-desoxirribosa (sin 2′-OH)</text>
+          <text x="386" y="107" fill="#202b25" font-family="Arial" font-size="12">• Bases: A, T, G, C · Doble hélice antiparalela</text>
+          <text x="386" y="133" fill="#d97835" font-family="Arial" font-weight="bold" font-size="12">ARN (Versátil y transitorio):</text>
+          <text x="386" y="151" fill="#202b25" font-family="Arial" font-size="12">• Azúcar: Ribosa (posee grupo 2′-OH reactivo)</text>
+          <text x="386" y="168" fill="#202b25" font-family="Arial" font-size="12">• Bases: A, U, G, C · Mayormente monocatenario</text>
+        </svg>`,
+        concepts: [
+          {
+            name: "Nucleósido frente a nucleótido",
+            explanation: "Un nucleósido se forma al unir covalentemente una base nitrogenada al carbono 1′ de una pentosa (enlace N-glucosídico). Cuando se esterifican uno, dos o tres grupos fosfato al carbono 5′ de esa pentosa, se obtiene un nucleótido (monofosfato, difosfato o trifosfato). Los ácidos nucleicos se polimerizan a partir de nucleósidos trifosfato (dNTPs o NTPs).",
+            example: "La desoxiadenosina es un nucleósido; el dATP (desoxiadenosín trifosfato) es el nucleótido sustrato que usa la ADN polimerasa para incorporar adenina en una cadena nueva."
+          },
+          {
+            name: "Enlace fosfodiéster",
+            explanation: "Los nucleótidos consecutivos de una misma hebra se unen mediante enlaces fosfodiéster: un grupo fosfato conecta el grupo hidroxilo del carbono 3′ (3′-OH) de una pentosa con el carbono 5′ de la pentosa siguiente. Este esqueleto azúcar-fosfato tiene carga negativa debido a los grupos fosfato ionizados y es idéntico a lo largo de toda la cadena.",
+            example: "Durante la replicación, la enzima ADN ligasa sella las muescas en el esqueleto catalizando la formación del último enlace fosfodiéster entre fragmentos de Okazaki."
+          },
+          {
+            name: "Extremos 5′ y 3′",
+            explanation: "Debido a la asimetría del enlace fosfodiéster, toda cadena lineal de ADN o ARN tiene dos extremos químicamente distintos: el extremo 5′ (que termina en un grupo fosfato unido al carbono 5′) y el extremo 3′ (que termina en un grupo hidroxilo –OH libre en el carbono 3′). En la doble hélice de ADN, las dos hebras son antiparalelas (una corre 5′→3′ y su complementaria 3′→5′).",
+            example: "Tanto la ADN polimerasa como la ARN polimerasa solo pueden añadir nucleótidos nuevos al extremo 3′-OH libre, por lo que todas las cadenas de ácidos nucleicos crecen exclusivamente en sentido 5′→3′."
+          },
+          {
+            name: "Complementariedad de bases",
+            explanation: "En el interior de la doble hélice, las bases nitrogenadas se aparean específicamente mediante puentes de hidrógeno: Adenina (purina) se aparea con Timina (pirimidina) formando 2 puentes de hidrógeno, y Guanina (purina) se aparea con Citosina (pirimidina) formando 3 puentes de hidrógeno. Emparejar siempre una purina de dos anillos con una pirimidina de un anillo mantiene uniforme el diámetro de la doble hélice (~2 nm).",
+            example: "La complementariedad permite que cada hebra de ADN sirva como molde exacto para sintetizar su hebra pareja durante la replicación y para transcribir ARN mensajero fiel a la secuencia genética."
+          },
+          {
+            name: "Diferencias ADN/ARN",
+            explanation: "El ADN y el ARN difieren en tres aspectos estructurales fundamentales: (1) el azúcar del ADN es 2′-desoxirribosa (carece de oxígeno en C2′), mientras que el del ARN es ribosa (tiene –OH en C2′); (2) el ADN utiliza timina (T, metilada), mientras que el ARN utiliza uracilo (U); y (3) el ADN celular forma habitualmente una doble hélice extensa, mientras que el ARN suele ser monocatenario y plegarse en estructuras tridimensionales complejas.",
+            example: "El uso de timina en el ADN permite a las enzimas reparadoras detectar cuando una citosina se desamina espontáneamente a uracilo y corregir la mutación antes de que se fije."
+          },
+          {
+            name: "Estabilidad química del ARN",
+            explanation: "La presencia del grupo hidroxilo en posición 2′ (2′-OH) de la ribosa hace que el ARN sea químicamente mucho menos estable que el ADN, especialmente en condiciones alcalinas. En presencia de iones OH⁻, el 2′-OH pierde su protón y el oxígeno cargado negativamente ataca al fósforo del enlace fosfodiéster adyacente, rompiendo la cadena.",
+            example: "Esta menor estabilidad química es funcionalmente ventajosa para la célula: los ARN mensajeros (ARNm) cumplen su función temporal de traducción y luego se degradan rápidamente para permitir cambios ágiles en la expresión génica."
+          }
+        ],
+        check: {
+          q: "¿Por qué la ADN polimerasa requiere un extremo 3′-OH libre para sintetizar una nueva hebra de ADN?",
+          opts: ["Porque las bases nitrogenadas solo se unen al carbono 5′.", "Porque el grupo 3′-OH realiza el ataque químico sobre el fosfato del nucleótido entrante, haciendo crecer la cadena 5′→3′.", "Porque el ADN no tiene enlaces fosfodiéster."],
+          ans: 1,
+          exp: "Exacto. El 3′-OH es el grupo nucleofílico indispensable para formar el nuevo enlace fosfodiéster en dirección 5′→3′."
+        }
+      },
+
+      {
+        name: "Reconocimiento y regulación",
+        title: "Reconocimiento molecular y regulación",
+        desc: "Integra interacciones específicas entre ligandos, receptores, proteínas y ADN con mecanismos de alosterismo y fosforilación.",
+        intro: "Una célula humana tiene miles de genes y enzimas, pero solo activa los adecuados en cada momento. Esta precisión depende del reconocimiento molecular específico (proteína-proteína, ligando-receptor y proteína-ADN) y de interruptores reversibles como la regulación alostérica y la fosforilación.",
+        tip: "Una señal química fuera de la célula (como una hormona) puede cambiar qué genes se transcriben en el núcleo sin entrar nunca a ella: lo logra mediante receptores de membrana, cascadas de quinasas y factores de transcripción.",
+        diagramCaption: "Esquema 6: Transducción de señales y regulación génica: unión hormona-receptor (alta afinidad / baja Kd) → activación de quinasa → fosforilación de factor de transcripción.",
+        svg: `<svg viewBox="0 0 680 185" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+          <rect width="680" height="185" rx="8" fill="#f8faf6"/>
+          <!-- Paso 1 -->
+          <rect x="20" y="30" width="180" height="125" rx="6" fill="#e9eee3" stroke="#b9c9ae"/>
+          <text x="110" y="50" text-anchor="middle" fill="#173c32" font-family="monospace" font-weight="bold" font-size="11">1. RECONOCIMIENTO</text>
+          <circle cx="110" cy="76" r="14" fill="#d97835"/>
+          <text x="110" y="80" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold" font-size="10">Ligando</text>
+          <path d="M 85 95 L 135 95 L 128 125 L 92 125 Z" fill="#173c32"/>
+          <text x="110" y="143" text-anchor="middle" fill="#202b25" font-family="Arial" font-size="11">Receptor (Baja Kd = Alta afinidad)</text>
+          <!-- Flecha 1 -->
+          <line x1="205" y1="92" x2="240" y2="92" stroke="#173c32" stroke-width="2.5"/>
+          <polygon points="240,87 250,92 240,97" fill="#173c32"/>
+          <!-- Paso 2 -->
+          <rect x="255" y="30" width="180" height="125" rx="6" fill="#fffdf7" stroke="#d97835" stroke-width="1.5"/>
+          <text x="345" y="50" text-anchor="middle" fill="#d97835" font-family="monospace" font-weight="bold" font-size="11">2. FOSFORILACIÓN</text>
+          <text x="345" y="80" text-anchor="middle" fill="#173c32" font-family="Arial" font-weight="bold" font-size="13">Quinasa + ATP</text>
+          <text x="345" y="102" text-anchor="middle" fill="#202b25" font-family="Arial" font-size="12">Transfiere grupo −PO₄²⁻</text>
+          <text x="345" y="124" text-anchor="middle" fill="#b95e20" font-family="Arial" font-weight="bold" font-size="11">Cambio de carga y forma</text>
+          <text x="345" y="143" text-anchor="middle" fill="#5d6961" font-family="Arial" font-size="11">Modulación reversible</text>
+          <!-- Flecha 2 -->
+          <line x1="440" y1="92" x2="475" y2="92" stroke="#173c32" stroke-width="2.5"/>
+          <polygon points="475,87 485,92 475,97" fill="#173c32"/>
+          <!-- Paso 3 -->
+          <rect x="490" y="30" width="170" height="125" rx="6" fill="#e9eee3" stroke="#47785d" stroke-width="1.5"/>
+          <text x="575" y="50" text-anchor="middle" fill="#173c32" font-family="monospace" font-weight="bold" font-size="11">3. RESPUESTA GÉNICA</text>
+          <text x="575" y="82" text-anchor="middle" fill="#173c32" font-family="Arial" font-weight="bold" font-size="12">Factor de Transcripción</text>
+          <text x="575" y="104" text-anchor="middle" fill="#202b25" font-family="Arial" font-size="12">Se une a promotor de ADN</text>
+          <text x="575" y="128" text-anchor="middle" fill="#47785d" font-family="Arial" font-weight="bold" font-size="12">Activa/Reprime ARN</text>
+        </svg>`,
+        concepts: [
+          {
+            name: "Reconocimiento proteína-ADN",
+            explanation: "Las proteínas reguladoras (como los factores de transcripción) reconocen secuencias específicas de pares de bases sin necesidad de abrir la doble hélice. Lo hacen insertando dominios estructurales (como hélices α) en el surco mayor del ADN, donde los bordes de las bases exponen patrones únicos de donadores y aceptores de puentes de hidrógeno y grupos metilo.",
+            example: "Los factores de transcripción con dominios 'dedos de zinc' o 'cremallera de leucina' reconocen secuencias promotoras específicas para reclutar o bloquear a la ARN polimerasa."
+          },
+          {
+            name: "Hormonas y receptores",
+            explanation: "La comunicación intercelular ocurre cuando una molécula señal (ligando, hormona o neurotransmisor) se une específicamente a una proteína receptora complementaria. Las hormonas hidrosolubles (como la insulina) se unen a receptores en la membrana plasmática, provocando un cambio conformacional que transmite la señal hacia el interior sin que la hormona cruce la bicapa.",
+            example: "Cuando la adrenalina se une a su receptor β-adrenérgico de membrana, el receptor cambia de forma y activa una proteína G intracelular que dispara la movilización de glucosa."
+          },
+          {
+            name: "Afinidad y Kd",
+            explanation: "La constante de disociación (Kd) mide la tendencia de un complejo ligando-receptor a separarse: Kd = [Receptor][Ligando] / [Complejo]. Numéricamente equivale a la concentración de ligando libre necesaria para ocupar el 50% de los receptores en el equilibrio. Por tanto, una Kd baja indica una unión muy estrecha (alta afinidad), mientras que una Kd alta indica baja afinidad.",
+            example: "Los receptores hormonales suelen tener valores de Kd muy bajos (del orden nanomolar, 10⁻⁹ M), lo que permite a la célula detectar concentraciones diminutas de hormona en la sangre."
+          },
+          {
+            name: "Regulación alostérica",
+            explanation: "En la regulación alostérica ('otra forma'), una molécula reguladora o efector se une de manera reversible a un sitio alostérico distinto del sitio activo. Esta unión induce una reorganización conformacional que se transmite a través de la estructura de la proteína, aumentando (activador alostérico) o disminuyendo (inhibidor alostérico) su afinidad o actividad catalítica.",
+            example: "En la glucólisis, niveles elevados de ATP actúan como inhibidor alostérico de la fosfofructoquinasa-1, frenando la vía cuando la célula ya tiene suficiente energía."
+          },
+          {
+            name: "Fosforilación",
+            explanation: "La fosforilación es la adición covalente de un grupo fosfato (procedente del ATP) a cadenas laterales de serina, treonina o tirosina de una proteína, catalizada por enzimas llamadas quinasas. Las fosfatasas realizan la reacción inversa eliminando el fosfato. Introducir un grupo fosfato voluminoso con dos cargas negativas altera radicalmente las interacciones electrostáticas y la conformación de la proteína.",
+            example: "La fosforilación reversible actúa como un interruptor molecular rápido: activa la glucógeno fosforilasa para degradar glucógeno e inactiva simultáneamente la glucógeno sintasa."
+          },
+          {
+            name: "Señalización y expresión génica",
+            explanation: "Las vías de transducción de señales conectan estímulos extracelulares con cambios duraderos en el programa genético de la célula. Una cascada de quinasas activadas secuencialmente culmina en el núcleo fosforilando factores de transcripción, lo cual puede permitir su entrada al núcleo, promover su unión al ADN o reclutar coactivadores transcripcionales.",
+            example: "Los factores de crecimiento activan la vía de las MAP quinasas, que fosforilan factores de transcripción como Jun y Fos para encender genes necesarios para la división celular."
+          }
+        ],
+        check: {
+          q: "Se comparan dos fármacos que se unen al mismo receptor celular: el Fármaco X tiene una Kd = 2 nM y el Fármaco Y tiene una Kd = 500 nM. ¿Cuál tiene mayor afinidad por el receptor?",
+          opts: ["El Fármaco Y, porque su Kd es mayor.", "El Fármaco X, porque requiere una concentración mucho menor para ocupar la mitad de los receptores.", "Ambos tienen la misma afinidad."],
+          ans: 1,
+          exp: "Correcto. A menor constante de disociación (Kd), mayor es la afinidad del ligando por su receptor."
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 4. ESTADO GLOBAL Y GESTIÓN DE USUARIOS / LOCALSTORAGE
+    // =========================================================================
+    let user = null;
+    let authMode = 'login';
+    let currentSet = [];
+    let answers = {};
+    let index = 0;
+    let phase = 'diagnostic'; // 'diagnostic' | 'post'
+    let route = [];
+    let lessonIndex = 0;
+    let lessonContext = 'route'; // 'route' | 'library'
+    let reviewFilter = 'all';
+
+    // Estado persistente por usuario
+    let userState = {
+      diagnosticInProgress: {},
+      diagnosticDone: false,
+      diagnosticResults: null,
+      diagnosticAnswers: {},
+      route: [],
+      completedModules: [],
+      moduleNotes: {},
+      postDone: false,
+      postResults: null,
+      weakDims: []
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function storeKey(u) {
+      return 'mbg_v2_data_' + u.toLowerCase().trim();
+    }
+
+    function saveProgress() {
+      if (!user) return;
+      try {
+        localStorage.setItem(storeKey(user), JSON.stringify(userState));
+      } catch (e) {
+        console.error('Error guardando progreso en localStorage:', e);
+      }
+    }
+
+    function loadProgress() {
+      const defaults = {
+        diagnosticInProgress: {},
+        diagnosticDone: false,
+        diagnosticResults: null,
+        diagnosticAnswers: {},
+        route: [],
+        completedModules: [],
+        moduleNotes: {},
+        postDone: false,
+        postResults: null,
+        weakDims: []
+      };
+      if (!user) {
+        userState = defaults;
+        return;
+      }
+      try {
+        const raw = localStorage.getItem(storeKey(user));
+        if (raw) {
+          userState = { ...defaults, ...JSON.parse(raw) };
+        } else {
+          userState = defaults;
+        }
+      } catch (e) {
+        userState = defaults;
+      }
+      route = userState.route && userState.route.length ? userState.route : DIMS.map(d => d.name);
+      updateHomeUI();
+    }
+
+    // Autenticación
+    function setAuthMode(mode) {
+      authMode = mode;
+      $('loginTab').classList.toggle('active', mode === 'login');
+      $('registerTab').classList.toggle('active', mode === 'register');
+      $('authSubmit').textContent = mode === 'login' ? 'Entrar y guardar mi proceso' : 'Crear cuenta y comenzar';
+      $('authError').classList.add('hidden');
+      $('password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+    }
+
+    function auth(e) {
+      e.preventDefault();
+      const u = $('username').value.trim();
+      const p = $('password').value;
+      const errEl = $('authError');
+
+      if (!u || !p) {
+        errEl.textContent = 'Por favor escribe un usuario y una contraseña.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('mbg_users_v2') || '{}');
+      const key = u.toLowerCase();
+
+      if (authMode === 'register') {
+        if (users[key]) {
+          errEl.textContent = 'Ese nombre de usuario ya existe. Cambia a "Iniciar sesión" o elige otro.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        users[key] = { password: p, display: u };
+        localStorage.setItem('mbg_users_v2', JSON.stringify(users));
+        user = u;
+      } else {
+        if (!users[key] || users[key].password !== p) {
+          errEl.textContent = 'Usuario o contraseña incorrectos. Si es tu primera vez, selecciona "Crear cuenta" o entra como Invitado.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        user = users[key].display;
+      }
+
+      localStorage.setItem('mbg_session_v2', user);
+      errEl.classList.add('hidden');
+      $('welcomeModal').classList.add('hidden');
+      $('userBadge').textContent = 'USUARIO: ' + user.toUpperCase();
+      loadProgress();
+      navigate('home');
+    }
+
+    function guestLogin() {
+      user = 'Invitado';
+      localStorage.setItem('mbg_session_v2', user);
+      $('welcomeModal').classList.add('hidden');
+      $('userBadge').textContent = 'SESIÓN: INVITADO';
+      loadProgress();
+      navigate('home');
+    }
+
+    function logout() {
+      localStorage.removeItem('mbg_session_v2');
+      user = null;
+      $('username').value = '';
+      $('password').value = '';
+      $('authError').classList.add('hidden');
+      $('welcomeModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 5. NAVEGACIÓN PRINCIPAL
+    // =========================================================================
+    function navigate(sectionId) {
+      const sections = ['home', 'quiz', 'results', 'library', 'learning', 'posttest', 'final', 'saved'];
+      sections.forEach(id => $(id).classList.toggle('hidden', id !== sectionId));
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === sectionId);
+      });
+
+      if (sectionId === 'home') updateHomeUI();
+      if (sectionId === 'library') renderLibrary();
+      if (sectionId === 'saved') renderSavedPage();
+      if (sectionId === 'results' && userState.diagnosticDone) renderResults(userState.diagnosticResults);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDiagnosticNav() {
+      if (phase === 'diagnostic' && !$('quiz').classList.contains('hidden')) return;
+      startOrResumeDiagnostic();
+    }
+
+    function openResultsNav() {
+      if (userState.diagnosticDone && userState.diagnosticResults) {
+        renderResults(userState.diagnosticResults);
+        navigate('results');
+      } else {
+        startOrResumeDiagnostic();
+      }
+    }
+
+    function updateHomeUI() {
+      const inProgCount = Object.keys(userState.diagnosticInProgress || {}).length;
+      const primaryBtn = $('homePrimaryBtn');
+      const resultsBtn = $('homeResultsBtn');
+
+      if (inProgCount > 0 && inProgCount < QUESTIONS.length) {
+        primaryBtn.textContent = `Continuar diagnóstico (${inProgCount}/36 respondidas)`;
+      } else if (userState.diagnosticDone) {
+        primaryBtn.textContent = 'Repetir diagnóstico (36 preguntas)';
+      } else {
+        primaryBtn.textContent = 'Comenzar diagnóstico (36 preguntas)';
+      }
+
+      resultsBtn.classList.toggle('hidden', !userState.diagnosticDone);
+      renderHomeDimensionTiles();
+    }
+
+    function renderHomeDimensionTiles() {
+      const container = $('dimensionTiles');
+      container.innerHTML = '';
+      DIMS.forEach((d, i) => {
+        const res = userState.diagnosticResults ? userState.diagnosticResults[d.name] : null;
+        const done = (userState.completedModules || []).includes(d.name);
+        let statusTag = '';
+        if (res) {
+          const cls = res.pct >= 80 ? 'status-high' : (res.pct >= 50 ? 'status-mid' : 'status-low');
+          statusTag = `<span class="badge-status ${cls}">${res.pct}%</span>`;
+        } else if (done) {
+          statusTag = `<span class="badge-status status-high">Estudiado</span>`;
+        }
+
+        const el = document.createElement('div');
+        el.className = 'tile';
+        el.innerHTML = `
+          <div>
+            <div class="row" style="justify-content:space-between;">
+              <span class="num">DIMENSIÓN 0${i + 1}</span>
+              ${statusTag}
+            </div>
+            <h3>${d.title}</h3>
+            <p class="small sans muted">${d.desc}</p>
+          </div>
+          <div style="margin-top: 12px;">
+            <button class="btn alt sm" onclick="openLibraryModule(${i})">Estudiar tema →</button>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    // =========================================================================
+    // 6. MOTOR DE EVALUACIÓN (DIAGNÓSTICO 36 PREGUNTAS Y POST-TEST 12)
+    // =========================================================================
+    function startOrResumeDiagnostic() {
+      const savedPartial = userState.diagnosticInProgress || {};
+      const count = Object.keys(savedPartial).length;
+      if (count > 0 && count < QUESTIONS.length) {
+        phase = 'diagnostic';
+        currentSet = QUESTIONS;
+        answers = { ...savedPartial };
+        // Ir a la primera pregunta no respondida
+        const firstUnanswered = QUESTIONS.findIndex(q => !answers[q.id]);
+        index = firstUnanswered >= 0 ? firstUnanswered : 0;
+        $('quizTitle').textContent = 'Diagnóstico inicial (en curso)';
+        $('quizEyebrow').textContent = 'DIAGNÓSTICO · 36 PREGUNTAS';
+        renderQuestion();
+        navigate('quiz');
+      } else {
+        startDiagnostic(false);
+      }
+    }
+
+    function startDiagnostic(resetPartial = true) {
+      phase = 'diagnostic';
+      currentSet = QUESTIONS;
+      if (resetPartial) {
+        userState.diagnosticInProgress = {};
+        saveProgress();
+      }
+      answers = { ...(userState.diagnosticInProgress || {}) };
+      index = 0;
+      $('quizTitle').textContent = 'Diagnóstico inicial';
+      $('quizEyebrow').textContent = 'DIAGNÓSTICO · 36 PREGUNTAS';
+      renderQuestion();
+      navigate('quiz');
+    }
+
+    function renderQuestion() {
+      const q = currentSet[index];
+      const total = currentSet.length;
+      const answeredCount = currentSet.filter(item => !!answers[item.id]).length;
+
+      $('quizProgress').style.width = ((index + 1) / total * 100) + '%';
+      $('quizMeta').textContent = phase === 'diagnostic'
+        ? 'Responde con calma; tu progreso se guarda automáticamente.'
+        : 'Evaluación de apropiación: aplica los conceptos a situaciones nuevas.';
+      $('quizAnsweredCount').textContent = `Respondidas: ${answeredCount} / ${total}`;
+      $('qDimension').textContent = `${q.dim} · ${q.concept}`;
+      $('qNumberTag').textContent = `PREGUNTA ${index + 1} DE ${total}`;
+      $('qStem').textContent = q.stem;
+
+      // Renderizar mapa de navegación rápida
+      const mapEl = $('questionMap');
+      mapEl.innerHTML = '';
+      currentSet.forEach((item, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'q-dot' + (idx === index ? ' current' : (answers[item.id] ? ' answered' : ''));
+        dot.textContent = idx + 1;
+        dot.onclick = () => {
+          index = idx;
+          $('quizMessage').classList.add('hidden');
+          renderQuestion();
+        };
+        mapEl.appendChild(dot);
+      });
+
+      // Renderizar opciones
+      const optsEl = $('qOptions');
+      optsEl.innerHTML = '';
+      q.opts.forEach((optText, i) => {
+        const letter = String.fromCharCode(65 + i);
+        const isSelected = answers[q.id] === letter;
+        const label = document.createElement('label');
+        label.className = 'option' + (isSelected ? ' selected' : '');
+        label.innerHTML = `
+          <input type="radio" name="answer" value="${letter}" ${isSelected ? 'checked' : ''}>
+          <span><strong>${letter}.</strong> ${optText}</span>
+        `;
+        label.querySelector('input').onchange = () => {
+          answers[q.id] = letter;
+          if (phase === 'diagnostic') {
+            userState.diagnosticInProgress = { ...answers };
+            saveProgress();
+          }
+          $('quizMessage').classList.add('hidden');
+          renderQuestion();
+        };
+        optsEl.appendChild(label);
+      });
+
+      $('prevBtn').disabled = index === 0;
+      $('nextBtn').textContent = index === total - 1 ? 'Finalizar y ver resultado ✓' : 'Siguiente →';
+
+      const hasUnanswered = answeredCount < total;
+      $('jumpUnansweredBtn').classList.toggle('hidden', !hasUnanswered);
+    }
+
+    function jumpToUnanswered() {
+      const firstUnanswered = currentSet.findIndex(q => !answers[q.id]);
+      if (firstUnanswered >= 0) {
+        index = firstUnanswered;
+        $('quizMessage').classList.add('hidden');
+        renderQuestion();
+      }
+    }
+
+    function move(delta) {
+      const msgEl = $('quizMessage');
+      if (delta < 0) {
+        if (index > 0) {
+          index--;
+          msgEl.classList.add('hidden');
+          renderQuestion();
+        }
+        return;
+      }
+
+      if (!answers[currentSet[index].id]) {
+        msgEl.textContent = 'Selecciona una opción antes de continuar (o usa los números superiores para navegar libremente).';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      if (index < currentSet.length - 1) {
+        index++;
+        msgEl.classList.add('hidden');
+        renderQuestion();
+      } else {
+        // Verificar que todas estén respondidas antes de finalizar
+        const missingIdx = currentSet.findIndex(q => !answers[q.id]);
+        if (missingIdx >= 0) {
+          index = missingIdx;
+          renderQuestion();
+          msgEl.textContent = `Aún falta responder la pregunta ${missingIdx + 1}. Complétala para generar tu diagnóstico.`;
+          msgEl.classList.remove('hidden');
+          return;
+        }
+        if (phase === 'diagnostic') finishDiagnostic();
+        else finishPost();
+      }
+    }
+
+    function computeScore(set, ansMap) {
+      const out = {};
+      DIMS.forEach(d => {
+        const qs = set.filter(q => q.dim === d.name);
+        if (!qs.length) return;
+        const correct = qs.filter(q => ansMap[q.id] === q.ans).length;
+        const missed = qs.filter(q => ansMap[q.id] !== q.ans).map(q => q.concept);
+        out[d.name] = {
+          correct,
+          total: qs.length,
+          pct: Math.round((correct / qs.length) * 100),
+          missed
+        };
+      });
+      return out;
+    }
+
+    // =========================================================================
+    // 7. PROCESAMIENTO Y REPORTE DEL DIAGNÓSTICO
+    // =========================================================================
+    function finishDiagnostic() {
+      const res = computeScore(QUESTIONS, answers);
+      userState.diagnosticDone = true;
+      userState.diagnosticResults = res;
+      userState.diagnosticAnswers = { ...answers };
+      userState.diagnosticInProgress = {}; // Limpiar parcial al completar
+
+      // Priorizar dimensiones con < 80% respetando el orden pedagógico
+      const priorityDims = DIMS.filter(d => res[d.name] && res[d.name].pct < 80).map(d => d.name);
+      route = priorityDims.length ? priorityDims : DIMS.map(d => d.name);
+
+      userState.route = route;
+      userState.postDone = false;
+      userState.postResults = null;
+      saveProgress();
+
+      renderResults(res);
+      navigate('results');
+    }
+
+    function renderResults(res) {
+      if (!res) return;
+      const entries = Object.entries(res);
+      const totalCorrect = entries.reduce((acc, [, v]) => acc + v.correct, 0);
+      const totalQs = entries.reduce((acc, [, v]) => acc + v.total, 0);
+      const globalPct = Math.round((totalCorrect / totalQs) * 100);
+
+      const weakDims = DIMS.filter(d => res[d.name] && res[d.name].pct < 80);
+      const strongDims = DIMS.filter(d => res[d.name] && res[d.name].pct >= 80);
+
+      $('resultLead').textContent = globalPct >= 80
+        ? `Obtuviste ${totalCorrect} de ${totalQs} aciertos (${globalPct}%). Tienes una base bioquímica sólida; usa la ruta sugerida para afinar detalles y conectar procesos.`
+        : `Obtuviste ${totalCorrect} de ${totalQs} aciertos (${globalPct}%). Hemos identificado ${weakDims.length} dimensión(es) prioritaria(s) para estudiar antes de profundizar en biología molecular.`;
+
+      // Tarjetas de resumen
+      const firstRec = weakDims.length ? weakDims[0] : DIMS[0];
+      $('resultSummaryCards').innerHTML = `
+        <div class="tile">
+          <span class="num">PUNTAJE GLOBAL</span>
+          <h3>${totalCorrect} / ${totalQs} (${globalPct}%)</h3>
+          <p class="xs sans muted">Respuestas correctas en las 6 dimensiones evaluadas.</p>
+        </div>
+        <div class="tile">
+          <span class="num">DIMENSIONES CONSOLIDADAS</span>
+          <h3>${strongDims.length} de 6</h3>
+          <p class="xs sans muted">${strongDims.length ? strongDims.map(d => d.name).join(', ') : 'Aún ninguna supera el 80%. ¡Empecemos desde la base!'}</p>
+        </div>
+        <div class="tile" style="border-color: var(--orange);">
+          <span class="num">PUNTO DE INICIO RECOMENDADO</span>
+          <h3>${firstRec.name}</h3>
+          <p class="xs sans muted">Primer eslabón conceptual que conviene reforzar en tu ruta.</p>
+        </div>
+      `;
+
+      // Barras por dimensión
+      const barsEl = $('scoreBars');
+      barsEl.innerHTML = '';
+      DIMS.forEach(d => {
+        const x = res[d.name];
+        if (!x) return;
+        const levelClass = x.pct >= 80 ? 'high' : (x.pct >= 50 ? 'mid' : 'low');
+        const badgeClass = x.pct >= 80 ? 'status-high' : (x.pct >= 50 ? 'status-mid' : 'status-low');
+        const badgeText = x.pct >= 80 ? 'Consolidado' : (x.pct >= 50 ? 'En desarrollo' : 'Prioritario');
+
+        const row = document.createElement('div');
+        row.className = 'barrow';
+        row.innerHTML = `
+          <div><strong>${d.name}</strong><br><span class="xs muted">${x.correct}/${x.total} aciertos</span></div>
+          <div class="bar"><i class="${levelClass}" style="width: ${x.pct}%"></i></div>
+          <div style="text-align:right;"><strong>${x.pct}%</strong> <span class="badge-status ${badgeClass}">${badgeText}</span></div>
+        `;
+        barsEl.appendChild(row);
+      });
+
+      // Guía de estudio ordenada
+      $('routeIntro').textContent = weakDims.length
+        ? 'Te recomendamos estudiar en este orden exacto, ya que cada dimensión sirve de fundamento químico para la siguiente. Haz clic en cualquier módulo para leer la explicación completa de los temas que fallaste:'
+        : '¡Excelente desempeño! Todas tus dimensiones superan el 80%. Puedes repasar cualquier módulo en profundidad o pasar directamente a la evaluación de apropiación.';
+
+      const listEl = $('routeList');
+      listEl.innerHTML = '';
+      const activeRoute = userState.route && userState.route.length ? userState.route : DIMS.map(d => d.name);
+
+      activeRoute.forEach((dimName, idx) => {
+        const d = DIMS.find(item => item.name === dimName);
+        const x = res[dimName];
+        if (!d || !x) return;
+
+        const isCompleted = (userState.completedModules || []).includes(dimName);
+        const missedHtml = x.missed.length
+          ? `<p class="small sans" style="margin:6px 0;"><strong>Temas específicos a reforzar:</strong> <span style="color:var(--red);">${x.missed.join(' · ')}</span></p>`
+          : `<p class="small sans muted" style="margin:6px 0;">Todos los conceptos de esta dimensión fueron respondidos correctamente. Ideal para repaso de integración.</p>`;
+
+        const item = document.createElement('div');
+        item.className = 'routeitem';
+        item.innerHTML = `
+          <div class="n">${String(idx + 1).padStart(2, '0')}</div>
+          <div>
+            <div class="row" style="gap:8px;">
+              <strong style="font-size:19px; color:var(--forest);">${d.title}</strong>
+              <span class="tag">${x.pct}% en diagnóstico</span>
+              ${isCompleted ? '<span class="badge-status status-high">✓ Estudiado</span>' : ''}
+            </div>
+            ${missedHtml}
+            <p class="xs sans muted" style="margin:0;">${d.desc}</p>
+          </div>
+          <div class="route-action">
+            <button class="btn sm" onclick="beginLearning(${idx})">Estudiar este tema →</button>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      renderDiagnosticReview();
+    }
+
+    // Revisión detallada de las 36 preguntas
+    let reviewOpen = false;
+    function toggleReviewPanel() {
+      reviewOpen = !reviewOpen;
+      $('diagnosticReviewContainer').classList.toggle('hidden', !reviewOpen);
+      $('toggleReviewBtn').textContent = reviewOpen ? 'Ocultar revisión' : 'Mostrar revisión';
+    }
+
+    function toggleReviewFilter(filter) {
+      reviewFilter = filter;
+      if (!reviewOpen) toggleReviewPanel();
+      renderDiagnosticReview();
+    }
+
+    function renderDiagnosticReview() {
+      const container = $('diagnosticReviewContainer');
+      const savedAns = userState.diagnosticAnswers || {};
+      container.innerHTML = '';
+
+      const filtered = QUESTIONS.filter(q => {
+        if (reviewFilter === 'missed') return savedAns[q.id] !== q.ans;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = '<p class="sans small muted">¡No hay preguntas falladas! Respondiste correctamente todas las preguntas.</p>';
+        return;
+      }
+
+      filtered.forEach(q => {
+        const userLetter = savedAns[q.id];
+        const isCorrect = userLetter === q.ans;
+        const userText = userLetter ? `${userLetter}. ${q.opts[userLetter.charCodeAt(0) - 65]}` : 'Sin responder';
+        const correctText = `${q.ans}. ${q.opts[q.ans.charCodeAt(0) - 65]}`;
+        const dimIdx = DIMS.findIndex(d => d.name === q.dim);
+
+        const div = document.createElement('div');
+        div.className = 'review-item ' + (isCorrect ? 'right' : 'wrong');
+        div.innerHTML = `
+          <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+            <span class="xs mono"><strong>P${q.id}</strong> · ${q.dim} · ${q.concept}</span>
+            <span class="badge-status ${isCorrect ? 'status-high' : 'status-low'}">${isCorrect ? 'Correcta' : 'Por reforzar'}</span>
+          </div>
+          <p style="margin:6px 0 10px; font-weight:bold; color:var(--forest);">${q.stem}</p>
+          <p style="margin:4px 0;"><strong>Tu respuesta:</strong> <span style="color:${isCorrect ? 'var(--forest)' : 'var(--red)'};">${userText}</span></p>
+          ${!isCorrect ? `<p style="margin:4px 0;"><strong>Respuesta correcta:</strong> <span style="color:var(--forest);">${correctText}</span></p>` : ''}
+          <p style="margin:8px 0 0; color:#39463e;"><em>Explicación:</em> ${q.exp}</p>
+          ${!isCorrect ? `<div style="margin-top:10px;"><button class="btn alt sm" onclick="openLibraryModule(${dimIdx})">Ir a estudiar "${q.dim}" →</button></div>` : ''}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // 8. BIBLIOTECA Y MÓDULOS DE ESTUDIO INTERACTIVOS
+    // =========================================================================
+    function renderLibrary() {
+      const grid = $('libraryGrid');
+      grid.innerHTML = '';
+
+      DIMS.forEach((d, idx) => {
+        const diag = userState.diagnosticResults ? userState.diagnosticResults[d.name] : null;
+        const isDone = (userState.completedModules || []).includes(d.name);
+
+        let badgeHtml = '';
+        if (diag) {
+          const cls = diag.pct >= 80 ? 'status-high' : (diag.pct >= 50 ? 'status-mid' : 'status-low');
+          badgeHtml = `<span class="badge-status ${cls}">Diagnóstico: ${diag.pct}%</span>`;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'tile';
+        card.innerHTML = `
+          <div>
+            <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+              <span class="num">MÓDULO 0${idx + 1}</span>
+              <div class="row" style="gap:6px;">
+                ${badgeHtml}
+                ${isDone ? '<span class="badge-status status-high">✓ Estudiado</span>' : ''}
+              </div>
+            </div>
+            <h3>${d.title}</h3>
+            <p class="small sans muted">${d.desc}</p>
+            <div style="margin: 12px 0;">
+              <span class="xs mono muted">CONCEPTOS INCLUIDOS (6):</span>
+              <ul class="xs sans" style="padding-left: 18px; margin: 6px 0; color: var(--ink);">
+                ${d.concepts.map(c => `<li>${c.name}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          <button class="btn" onclick="openLibraryModule(${idx})">Abrir lección completa →</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function beginLearning(startIdx = 0) {
+      lessonContext = 'route';
+      route = userState.route && userState.route.length ? userState.route : DIMS.map(d => d.name);
+      lessonIndex = Math.max(0, Math.min(startIdx, route.length - 1));
+      renderLesson();
+      navigate('learning');
+    }
+
+    function openLibraryModule(dimIdx) {
+      lessonContext = 'library';
+      route = DIMS.map(d => d.name);
+      lessonIndex = dimIdx;
+      renderLesson();
+      navigate('learning');
+    }
+
+    function renderLesson() {
+      const dimName = route[lessonIndex];
+      const d = DIMS.find(item => item.name === dimName);
+      if (!d) return;
+
+      const diag = userState.diagnosticResults ? userState.diagnosticResults[dimName] : null;
+      const missedConcepts = diag ? diag.missed : [];
+      const isCompleted = (userState.completedModules || []).includes(dimName);
+      const savedNote = (userState.moduleNotes && userState.moduleNotes[dimName]) || '';
+
+      $('learnModeEyebrow').textContent = lessonContext === 'route'
+        ? 'RUTA PERSONALIZADA DE REFUERZO'
+        : 'BIBLIOTECA DE TEMAS · MÓDULO COMPLETO';
+      $('learningTitle').textContent = d.title;
+      $('learnProgress').style.width = (((lessonIndex + 1) / route.length) * 100) + '%';
+      $('learnMeta').textContent = `MÓDULO ${lessonIndex + 1} DE ${route.length} · ${dimName.toUpperCase()}`;
+
+      $('backToDiagBtn').classList.toggle('hidden', !userState.diagnosticDone);
+      $('moduleCompletedBadge').innerHTML = isCompleted
+        ? '<span class="badge-status status-high">✓ MÓDULO ESTUDIADO</span>'
+        : '<span class="badge-status status-mid">PENDIENTE DE MARCAR</span>';
+
+      $('markCompleteBtn').textContent = isCompleted ? '✓ Estudiado (desmarcar)' : 'Marcar módulo como estudiado';
+      $('prevLessonBtn').disabled = lessonIndex === 0;
+      $('nextLessonBtn').textContent = lessonIndex === route.length - 1
+        ? (lessonContext === 'route' ? 'Ir a evaluación de apropiación →' : 'Volver a la biblioteca')
+        : 'Siguiente módulo →';
+
+      // Banner de diagnóstico personalizado si existe
+      let diagAlertHtml = '';
+      if (diag) {
+        if (missedConcepts.length) {
+          diagAlertHtml = `
+            <div class="inline-msg" style="border-left-color: var(--orange); background: #fff8f0; color: var(--ink);">
+              <strong>En tu diagnóstico inicial obtuviste ${diag.pct}% en esta dimensión.</strong><br>
+              Hemos resaltado en naranja los conceptos que fallaste para que les prestes especial atención:
+              <strong>${missedConcepts.join(', ')}</strong>.
+            </div>`;
+        } else {
+          diagAlertHtml = `
+            <div class="callout" style="background: var(--green-bg); border-left-color: var(--forest);">
+              <strong>¡Dominio alto en tu diagnóstico (${diag.pct}%)!</strong> Respondiste correctamente todas las preguntas de esta dimensión. Aprovecha este módulo para consolidar conexiones celulares.
+            </div>`;
+        }
+      }
+
+      // Renderizar los 6 conceptos con explicación profunda + ejemplo celular
+      const conceptsHtml = d.concepts.map((c, idx) => {
+        const needsReview = missedConcepts.includes(c.name);
+        return `
+          <div class="concept-card ${needsReview ? 'needs-review' : ''}">
+            <div class="concept-header">
+              <div class="concept-title">${idx + 1}. ${c.name}</div>
+              ${needsReview ? '<span class="badge-status status-low">Reforzar según diagnóstico</span>' : '<span class="tag">Concepto clave</span>'}
+            </div>
+            <p class="sans" style="margin-bottom: 10px; color: #222e27;">${c.explanation}</p>
+            <div class="bio-example">
+              <strong>Ejemplo en biología celular y molecular</strong>
+              ${c.example}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Mini autoevaluación interactiva del módulo
+      const checkOptsHtml = d.check.opts.map((opt, idx) => `
+        <button type="button" class="option" style="width:100%; text-align:left;" onclick="verifyModuleCheck(${idx})">
+          <span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+        </button>
+      `).join('');
+
+      $('lessonContent').innerHTML = `
+        <div class="eyebrow">PANORAMA GENERAL</div>
+        <p class="lead" style="margin-top:8px;">${d.desc}</p>
+        ${diagAlertHtml}
+
+        <div class="callout">
+          <strong>¿Por qué es indispensable para biología molecular?</strong>
+          <p class="sans small" style="margin:6px 0 0;">${d.intro}</p>
+        </div>
+
+        <div class="diagram-box">
+          ${d.svg}
+          <div class="diagram-caption">${d.diagramCaption}</div>
+        </div>
+
+        <div class="rule"></div>
+        <h3>Desarrollo de los 6 conceptos fundamentales</h3>
+        <p class="small sans muted">Cada bloque desarrolla un concepto evaluado en el diagnóstico y lo conecta con su función dentro de la célula.</p>
+        ${conceptsHtml}
+
+        <div class="callout" style="border-left-color: var(--orange); background: #fbf6ee;">
+          <strong>Idea clave para recordar:</strong>
+          <p class="sans small" style="margin:6px 0 0;">${d.tip}</p>
+        </div>
+
+        <div class="rule"></div>
+        <h3>Autoevaluación rápida de comprensión</h3>
+        <p class="sans small" style="font-weight:bold; color:var(--forest);">${d.check.q}</p>
+        <div id="moduleCheckOptions">${checkOptsHtml}</div>
+        <div id="moduleCheckFeedback" class="hidden" style="margin-top:12px;"></div>
+
+        <div class="rule"></div>
+        <div>
+          <label class="xs mono" style="color:var(--forest); font-weight:bold;">TUS APUNTES PERSONALES SOBRE ESTE MÓDULO (SE GUARDAN LOCALMENTE):</label>
+          <textarea class="notes-area" id="moduleNoteInput" placeholder="Escribe aquí tus resúmenes, dudas o conexiones con tus clases..." oninput="saveModuleNote(this.value)">${savedNote}</textarea>
+        </div>
+      `;
+    }
+
+    function verifyModuleCheck(selectedIdx) {
+      const dimName = route[lessonIndex];
+      const d = DIMS.find(item => item.name === dimName);
+      const fb = $('moduleCheckFeedback');
+      const isRight = selectedIdx === d.check.ans;
+
+      fb.className = isRight ? 'callout' : 'inline-msg';
+      if (isRight) {
+        fb.style.background = 'var(--green-bg)';
+        fb.style.borderLeftColor = 'var(--forest)';
+        fb.innerHTML = `<strong>✓ ¡Correcto!</strong> ${d.check.exp}`;
+      } else {
+        fb.innerHTML = `<strong>Revisa este punto:</strong> Esa opción no corresponde. Vuelve a leer los conceptos de arriba e inténtalo de nuevo.`;
+      }
+      fb.classList.remove('hidden');
+    }
+
+    function saveModuleNote(text) {
+      const dimName = route[lessonIndex];
+      if (!userState.moduleNotes) userState.moduleNotes = {};
+      userState.moduleNotes[dimName] = text;
+      saveProgress();
+    }
+
+    function toggleModuleComplete() {
+      const dimName = route[lessonIndex];
+      if (!userState.completedModules) userState.completedModules = [];
+      const idx = userState.completedModules.indexOf(dimName);
+      if (idx >= 0) {
+        userState.completedModules.splice(idx, 1);
+      } else {
+        userState.completedModules.push(dimName);
+      }
+      saveProgress();
+      renderLesson();
+    }
+
+    function changeLesson(delta) {
+      // Marcar automáticamente como estudiado al avanzar si no lo estaba
+      if (delta > 0) {
+        const dimName = route[lessonIndex];
+        if (!userState.completedModules) userState.completedModules = [];
+        if (!userState.completedModules.includes(dimName)) {
+          userState.completedModules.push(dimName);
+          saveProgress();
+        }
+      }
+
+      if (delta < 0 && lessonIndex > 0) {
+        lessonIndex--;
+        renderLesson();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (delta > 0 && lessonIndex < route.length - 1) {
+        lessonIndex++;
+        renderLesson();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (delta > 0 && lessonIndex === route.length - 1) {
+        if (lessonContext === 'route') {
+          $('postIntro').textContent = `Has recorrido los ${route.length} módulo(s) de tu ruta personalizada. Ahora puedes resolver la evaluación de apropiación para medir tu progreso.`;
+          navigate('posttest');
+        } else {
+          navigate('library');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. EVALUACIÓN DE APROPIACIÓN (POST-TEST) Y COMPARACIÓN ANTES/DESPUÉS
+    // =========================================================================
+    function startPostTest(allDimensions = false) {
+      phase = 'post';
+      const targetDims = allDimensions
+        ? DIMS.map(d => d.name)
+        : (userState.route && userState.route.length ? userState.route : DIMS.map(d => d.name));
+
+      currentSet = FOLLOWUPS.filter(q => targetDims.includes(q.dim));
+      if (!currentSet.length) currentSet = FOLLOWUPS;
+
+      answers = {};
+      index = 0;
+      $('quizTitle').textContent = 'Evaluación de apropiación';
+      $('quizEyebrow').textContent = `COMPROBACIÓN APLICADA · ${currentSet.length} PREGUNTAS`;
+      renderQuestion();
+      navigate('quiz');
+    }
+
+    function finishPost() {
+      const postRes = computeScore(currentSet, answers);
+      userState.postDone = true;
+      userState.postResults = postRes;
+
+      // BUG CORREGIDO: Guardar nombres exactos de dimensiones con < 80%
+      const weakDims = Object.entries(postRes)
+        .filter(([, x]) => x.pct < 80)
+        .map(([dimName]) => dimName);
+
+      userState.weakDims = weakDims;
+      saveProgress();
+
+      renderFinal(postRes);
+      navigate('final');
+    }
+
+    function renderFinal(postRes) {
+      const entries = Object.entries(postRes);
+      const avg = Math.round(entries.reduce((s, [, x]) => s + x.pct, 0) / entries.length);
+
+      $('finalLead').textContent = avg >= 80
+        ? `¡Excelente consolidación! Obtuviste un promedio de ${avg}% aplicando los conceptos bioquímicos a problemas celulares nuevos.`
+        : `Obtuviste un promedio de ${avg}%. Observa en la tabla comparativa qué dimensiones ya dominas y cuáles requieren un segundo repaso.`;
+
+      const barsEl = $('finalBars');
+      barsEl.innerHTML = `
+        <div class="comp-row" style="font-weight:bold; color:var(--forest); border-bottom:2px solid var(--forest);">
+          <div>Dimensión</div>
+          <div>Diagnóstico inicial</div>
+          <div>Evaluación final</div>
+          <div>Cambio</div>
+        </div>
+      `;
+
+      entries.forEach(([dimName, postData]) => {
+        const preData = userState.diagnosticResults ? userState.diagnosticResults[dimName] : null;
+        const prePct = preData ? preData.pct : null;
+        const diff = prePct !== null ? postData.pct - prePct : null;
+        const diffStr = diff === null ? '—' : (diff > 0 ? `+${diff}%` : `${diff}%`);
+        const diffColor = diff > 0 ? 'var(--forest)' : (diff < 0 ? 'var(--red)' : 'var(--muted)');
+
+        const row = document.createElement('div');
+        row.className = 'comp-row';
+        row.innerHTML = `
+          <div><strong>${dimName}</strong></div>
+          <div>${prePct !== null ? `${prePct}% (${preData.correct}/${preData.total})` : 'No realizado'}</div>
+          <div><strong>${postData.pct}%</strong> (${postData.correct}/${postData.total})</div>
+          <div style="font-weight:bold; color:${diffColor};">${diffStr}</div>
+        `;
+        barsEl.appendChild(row);
+      });
+
+      const weakDims = userState.weakDims || [];
+      const remEl = $('remediation');
+      if (weakDims.length) {
+        remEl.innerHTML = `
+          <p>Las siguientes dimensiones quedaron por debajo del 80% en la evaluación aplicada y conviene repasarlas nuevamente:</p>
+          <ul>
+            ${weakDims.map(dimName => {
+              const missed = postRes[dimName]?.missed || [];
+              return `<li><strong>${dimName}</strong>${missed.length ? ` (situación fallada: ${missed.join(', ')})` : ''}</li>`;
+            }).join('')}
+          </ul>
+        `;
+        $('retryWeakBtn').classList.remove('hidden');
+      } else {
+        remEl.innerHTML = `
+          <p style="color:var(--forest); font-weight:bold;">✓ ¡Felicitaciones! Todas las dimensiones evaluadas alcanzaron el umbral de apropiación (≥80%).</p>
+          <p class="small muted">Ya cuentas con las bases bioquímicas sólidas para abordar mecanismos avanzados de replicación, transcripción, traducción y señalización celular.</p>
+        `;
+        $('retryWeakBtn').classList.add('hidden');
+      }
+    }
+
+    // BUG CORREGIDO: retryWeak mapea directamente a las dimensiones pendientes
+    function retryWeak() {
+      const weakDims = userState.weakDims && userState.weakDims.length
+        ? userState.weakDims
+        : DIMS.map(d => d.name);
+
+      route = weakDims;
+      userState.route = route;
+      lessonContext = 'route';
+      lessonIndex = 0;
+      saveProgress();
+      renderLesson();
+      navigate('learning');
+    }
+
+    // =========================================================================
+    // 10. SECCIÓN "MI PROGRESO"
+    // =========================================================================
+    function renderSavedPage() {
+      const container = $('savedContent');
+      const partialCount = Object.keys(userState.diagnosticInProgress || {}).length;
+      const studiedCount = (userState.completedModules || []).length;
+
+      let html = `
+        <div class="row" style="justify-content:space-between; margin-bottom:14px;">
+          <div>
+            <span class="eyebrow">PERFIL ACTIVO</span>
+            <h3 style="margin-top:4px;">${user || 'Invitado'}</h3>
+          </div>
+          <span class="tag">${studiedCount} / 6 módulos estudiados</span>
+        </div>
+        <div class="rule"></div>
+      `;
+
+      if (partialCount > 0 && partialCount < 36) {
+        html += `
+          <div class="inline-msg">
+            <strong>Tienes un diagnóstico en pausa:</strong> ${partialCount} de 36 preguntas respondidas.
+            <div style="margin-top:10px;"><button class="btn sm" onclick="startOrResumeDiagnostic()">Retomar diagnóstico donde lo dejé →</button></div>
+          </div>
+        `;
+      }
+
+      if (userState.diagnosticDone && userState.diagnosticResults) {
+        const entries = Object.entries(userState.diagnosticResults);
+        const totalCorrect = entries.reduce((s, [, v]) => s + v.correct, 0);
+        const globalPct = Math.round((totalCorrect / 36) * 100);
+
+        html += `
+          <p class="sans"><strong>✓ Diagnóstico inicial completado:</strong> ${totalCorrect}/36 aciertos (${globalPct}%).</p>
+          <p class="sans small"><strong>Ruta de estudio sugerida:</strong> ${(userState.route || []).join(' → ')}</p>
+          <p class="sans small"><strong>Módulos marcados como estudiados:</strong> ${studiedCount ? userState.completedModules.join(', ') : 'Ninguno todavía'}</p>
+          <p class="sans small"><strong>Evaluación de apropiación:</strong> ${userState.postDone ? 'Completada' : 'Pendiente'}</p>
+          <div class="row" style="margin-top:18px;">
+            <button class="btn" onclick="navigate('results')">Ver informe diagnóstico y guía</button>
+            <button class="btn alt" onclick="beginLearning(0)">Ir a mi ruta de estudio</button>
+            ${userState.postDone ? `<button class="btn alt" onclick="renderFinal(userState.postResults); navigate('final')">Ver resultados finales</button>` : ''}
+          </div>
+        `;
+      } else if (partialCount === 0) {
+        html += `
+          <p class="sans">Aún no has iniciado el diagnóstico de 36 preguntas.</p>
+          <div class="row" style="margin-top:14px;">
+            <button class="btn" onclick="startDiagnostic(true)">Comenzar diagnóstico ahora</button>
+            <button class="btn alt" onclick="navigate('library')">Explorar biblioteca de temas</button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 11. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const existingSession = localStorage.getItem('mbg_session_v2');
+      if (existingSession) {
+        user = existingSession;
+        $('welcomeModal').classList.add('hidden');
+        $('userBadge').textContent = 'USUARIO: ' + user.toUpperCase();
+        loadProgress();
+      } else {
+        $('welcomeModal').classList.remove('hidden');
+        renderHomeDimensionTiles();
+      }
+    });
+  </script>
+</body>
+</html>

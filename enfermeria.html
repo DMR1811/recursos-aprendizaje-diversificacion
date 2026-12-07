@@ -17,6 +17,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;pa
 .mark{width:44px;height:44px;border:2px solid var(--texto);border-radius:50%;display:grid;place-items:center;font-size:1.15rem;font-weight:800}
 .brand small{font-weight:500;letter-spacing:.04em}
 .toplink{font-weight:700;color:var(--texto);border-bottom:2px solid var(--texto);padding-bottom:3px}
+.navlinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.navlink{font-weight:700;color:var(--texto);border-bottom:2px solid var(--texto);padding-bottom:3px}
 .hero{margin:18px auto 0;width:min(calc(100% - 48px),1240px);padding:clamp(48px,7vw,92px) clamp(26px,6vw,80px);border-radius:28px;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .eyebrow{color:var(--verde);text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;font-weight:800}
 h1{font-size:clamp(2.7rem,7vw,5.4rem);line-height:1;max-width:900px;margin:18px 0 22px;font-weight:800;color:var(--texto)}
@@ -57,7 +58,7 @@ a.card:hover{transform:translateY(-4px);border-color:rgba(174,50,92,.5)}
 .cta .btn{background:var(--verde);color:#fff}
 footer{text-align:center;padding:28px 20px;color:var(--texto);line-height:1.6;background:rgba(255,255,255,.48)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
-@media(max-width:580px){header{padding:15px 20px;align-items:flex-start}.hero{width:calc(100% - 28px);border-radius:22px}.toplink{font-size:.9rem}.card{padding:21px}.resource{padding:22px}}
+@media(max-width:580px){header{padding:15px 20px;align-items:flex-start}.hero{width:calc(100% - 28px);border-radius:22px}.toplink,.navlink{font-size:.9rem}.card{padding:21px}.resource{padding:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
 /* Identidad GEA adaptada a la paleta de Ciencias */
@@ -86,7 +87,7 @@ footer{text-align:center;padding:28px 20px;color:var(--texto);line-height:1.6;ba
 <path class="n" d="M300 0 C285 80 225 140 165 190 C105 240 65 300 115 340 C175 380 265 300 335 230 C405 160 470 90 450 0 Z"/>
 <path class="n" d="M1200 330 C1120 300 1050 320 1000 350 C960 375 985 395 1040 385 C1110 375 1170 360 1200 365 Z"/>
 <circle class="n" cx="1010" cy="150" r="14"/></svg>
-<header><a class="brand" href="recursos.html"><img class="gea-logo" src="logogeanuevo.png" alt="Logo GEA"><span>DIVERSIFICACIÓN<br><small>RECURSOS DE APRENDIZAJE</small></span></a><a class="toplink" href="recursos.html">&lt; Portal general</a></header>
+<header><a class="brand" href="recursos.html"><img class="gea-logo" src="logogeanuevo.png" alt="Logo GEA"><span>DIVERSIFICACIÓN<br><small>RECURSOS DE APRENDIZAJE</small></span></a><nav class="navlinks"><a class="navlink" href="enfermeria-equipo.html">Conoce al equipo</a><a class="navlink" href="recursos.html">&lt; Portal general</a></nav></header>
 <section class="hero"><div class="eyebrow">Área · Enfermería</div><h1>Conocimiento para cuidar la vida.</h1><p>Explora recursos de aprendizaje sobre anatomía ósea y accidentes óseos para fortalecer tus conocimientos en el área de Enfermería.</p></section>
 <main><div class="section-head"><div class="kicker">Rutas de exploración</div><h2>¿Qué te interesa explorar?</h2><p>Cada disciplina cuenta con un espacio propio donde encontrarás presentaciones, documentos y recursos digitales elaborados por sus tutoras y tutores.</p></div>
 <div class="grid">

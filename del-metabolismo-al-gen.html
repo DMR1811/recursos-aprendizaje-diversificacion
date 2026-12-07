@@ -720,8 +720,8 @@
   <header>
     <div class="header-inner">
       <div class="brand" onclick="navigate('home')">
-        DEL METABOLISMO AL GEN
-        <small>DIAGNÓSTICO Y GUÍA DE BIOLOGÍA MOLECULAR Y CELULAR</small>
+        BASES DE BIOQUÍMICA PARA BIOLOGÍA MOLECULAR Y CELULAR
+        <small>¿Por dónde empezar?</small>
       </div>
 
       <nav class="nav-bar" id="mainNav">
@@ -743,9 +743,8 @@
 
     <!-- 1. HOME SECTION -->
     <section id="home">
-      <div class="eyebrow">01 / DIAGNÓSTICO · 02 / GUÍA PERSONALIZADA · 03 / APROPIACIÓN</div>
-      <h1>Una ruta para entender lo que ocurre dentro de la célula.</h1>
-      <p class="lead">Este recurso identifica exactamente qué bases bioquímicas necesitas fortalecer para comprender procesos de biología molecular y celular, y te ofrece las explicaciones completas para estudiar desde el punto exacto donde lo necesitas.</p>
+      <div class="eyebrow">01 / DIAGNÓSTICO   02 / GUÍA PERSONALIZADA   03 / APROPIACIÓN</div>
+      <p class="lead">Este recurso te ayudará a identificar qué bases bioquímicas necesitas fortalecer para comprender procesos de biología molecular y celular, y te ofrece explicaciones para estudiar desde el punto donde lo necesitas.</p>
 
       <div class="panel">
         <div class="eyebrow">¿CÓMO FUNCIONA ESTE RECURSO?</div>
@@ -754,21 +753,21 @@
             <div>
               <span class="num">ETAPA 01</span>
               <h3>Diagnóstico de 36 preguntas</h3>
-              <p class="small sans muted">Evalúa 6 dimensiones bioquímicas fundamentales (6 preguntas por dimensión). Puedes pausar y retomar cuando quieras; tu progreso se guarda automáticamente.</p>
+              <p class="small sans muted">Evalúa 6 dimensiones fundamentales. Puedes pausar y retomar cuando quieras; tu progreso se guarda automáticamente.</p>
             </div>
           </div>
           <div class="tile">
             <div>
               <span class="num">ETAPA 02</span>
-              <h3>Ruta y Biblioteca Explicativa</h3>
-              <p class="small sans muted">Recibe un mapa detallado de tus brechas y estudia aquí mismo cada uno de los 36 conceptos con explicaciones claras, diagramas y ejemplos celulares.</p>
+              <h3>Ruta y Biblioteca explicativa</h3>
+              <p class="small sans muted">Recibe un mapa detallado de tus brechas y dirige tu estudio a partir de esta guía.</p>
             </div>
           </div>
           <div class="tile">
             <div>
               <span class="num">ETAPA 03</span>
-              <h3>Evaluación de Apropiación</h3>
-              <p class="small sans muted">Resuelve 12 situaciones biológicas aplicadas para comprobar tu avance comparando tu desempeño antes y después del estudio.</p>
+              <h3>Evaluación de apropiación</h3>
+              <p class="small sans muted">Resuelve los siguientes problemas de aplicación para comprobar tu avance comparando tu desempeño antes y después del estudio.</p>
             </div>
           </div>
         </div>
@@ -776,7 +775,7 @@
         <div class="rule"></div>
         <div class="row">
           <button class="btn" id="homePrimaryBtn" onclick="startOrResumeDiagnostic()">Comenzar diagnóstico (36 preguntas)</button>
-          <button class="btn alt" onclick="navigate('library')">Explorar los 6 temas directamente</button>
+          <button class="btn alt" onclick="navigate('library')">Explorar las 6 dimensiones directamente</button>
           <button class="btn alt hidden" id="homeResultsBtn" onclick="navigate('results')">Ver mi último diagnóstico</button>
         </div>
       </div>
@@ -884,9 +883,9 @@
 
     <!-- 4. LIBRARY OF ALL 6 TOPICS -->
     <section id="library" class="hidden">
-      <div class="eyebrow">BIBLIOTECA DE ESTUDIO · 6 DIMENSIONES · 36 CONCEPTOS</div>
+      <div class="eyebrow">BIBLIOTECA DE ESTUDIO</div>
       <h2>Bases bioquímicas explicadas paso a paso</h2>
-      <p class="lead">Explora libremente cualquiera de las seis dimensiones. Cada módulo explica a fondo los conceptos evaluados en el diagnóstico, con ejemplos celulares reales, esquemas visuales y autoevaluación.</p>
+      <p class="lead">Explora libremente cualquiera de las seis dimensiones. Cada módulo explica brevemente los conceptos evaluados en el diagnóstico con su autoevaluación.</p>
 
       <div class="grid" id="libraryGrid" style="margin-top: 22px;"></div>
     </section>
@@ -896,7 +895,7 @@
       <div class="row" style="justify-content: space-between;">
         <div>
           <div class="eyebrow" id="learnModeEyebrow">MÓDULO DE ESTUDIO</div>
-          <h2 id="learningTitle">Título de la dimensión</h2>
+          <h2 id="learningTitle">Dimensión</h2>
         </div>
         <div class="row">
           <button class="btn alt sm" onclick="navigate('library')">Ver todos los módulos</button>
@@ -923,9 +922,9 @@
 
     <!-- 6. POST-TEST INTRO -->
     <section id="posttest" class="hidden">
-      <div class="eyebrow">ETAPA 03 · COMPROBACIÓN DE APROPIACIÓN</div>
+      <div class="eyebrow">ETAPA 03 · APROPIACIÓN DE CONCEPTOS</div>
       <h2>¿Qué cambió después del repaso?</h2>
-      <p class="lead">Estas preguntas presentan situaciones experimentales y celulares nuevas para comprobar si puedes aplicar los principios bioquímicos, más allá de memorizar definiciones.</p>
+      <p class="lead">Estas preguntas presentan situaciones nuevas para comprobar la aplicación de los principios bioquímicos revisados.</p>
       <div class="panel">
         <p id="postIntro" class="sans"></p>
         <div class="row" style="margin-top: 18px;">
@@ -942,7 +941,7 @@
       <p class="lead" id="finalLead"></p>
 
       <div class="panel">
-        <h3>Antes (Diagnóstico) vs. Después (Evaluación de Apropiación)</h3>
+        <h3>Diagnóstico vs. Después Evaluación de Apropiación</h3>
         <div id="finalBars" style="margin-top: 16px;"></div>
       </div>
 
@@ -968,16 +967,16 @@
   </main>
 
   <footer>
-    DEL METABOLISMO AL GEN · RECURSO EDUCATIVO DE DIAGNÓSTICO Y APRENDIZAJE EN BIOLOGÍA MOLECULAR Y CELULAR
+    BASES BIOQUÍMICAS PARA BIOLOGÍA MOLECULAR Y CELULAR · RECURSO DIAGNÓSTICO Y DE REVISIÓN DE CONCEPTOS
   </footer>
 
   <!-- AUTHENTICATION MODAL -->
   <div class="modal" id="welcomeModal">
     <div class="modalbox">
-      <div class="eyebrow">BIENVENIDO/A · PUNTO DE PARTIDA</div>
-      <h1>Del Metabolismo al Gen</h1>
-      <p class="quote">Porque para estudiar biología molecular, primero hay que saber desde dónde empezar.</p>
-      <p class="sans small">Inicia sesión o crea una cuenta local para guardar tu avance en las 36 preguntas, tu diagnóstico personalizado, los módulos estudiados y tus notas.</p>
+      <div class="eyebrow">BIENVENID@ · PUNTO DE PARTIDA</div>
+      <h1>Bases bioquímicas</h1>
+      <p class="quote">Porque para estudiar biología molecular o celular, primero hay que saber desde dónde empezar ;).</p>
+      <p class="sans small">Inicia sesión o crea una cuenta local para guardar tu avance en las 36 preguntas, tu diagnóstico, los módulos estudiados y tus notas.</p>
 
       <div class="tabs">
         <button id="loginTab" class="active" onclick="setAuthMode('login')">INICIAR SESIÓN</button>
@@ -987,7 +986,7 @@
       <form id="authForm" onsubmit="auth(event)">
         <label class="field">
           <span>Nombre de usuario o correo</span>
-          <input id="username" autocomplete="username" placeholder="Ej. camila.bio" required minlength="3">
+          <input id="username" autocomplete="username" placeholder="Ej. isa.bio" required minlength="3">
         </label>
         <label class="field">
           <span>Contraseña</span>

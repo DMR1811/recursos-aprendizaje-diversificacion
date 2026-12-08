@@ -56,8 +56,42 @@ a.card:hover{transform:translateY(-4px);border-color:rgba(0,146,85,.5)}
 .cta p{margin:0;max-width:650px}
 .cta .btn{background:var(--verde);color:#fff}
 footer{text-align:center;padding:28px 20px;color:var(--texto);line-height:1.6;background:rgba(255,255,255,.48)}
-.navlinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap}\n@media(max-width:900px){.grid{grid-template-columns:1fr}}
-@media(max-width:580px){header{padding:15px 20px;align-items:flex-start;flex-direction:column}.navlinks{gap:16px}.hero{width:calc(100% - 28px);border-radius:22px}.toplink{font-size:.9rem}.card{padding:21px}.resource{padding:22px}}
+.navlinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  header{padding:18px 28px}
+  main{padding:44px 22px 60px}
+}
+@media(max-width:580px){
+  header{padding:16px 18px;align-items:flex-start;flex-direction:column;gap:15px}
+  .brand{font-size:.82rem;gap:10px;letter-spacing:.055em}
+  .gea-logo{width:62px;height:38px;padding:3px 5px}
+  .navlinks{width:100%;gap:12px 20px}
+  .toplink{font-size:.9rem}
+  .hero{width:calc(100% - 24px);margin-top:10px;padding:36px 22px;border-radius:22px}
+  .eyebrow,.kicker{font-size:.72rem;letter-spacing:.12em}
+  h1{font-size:clamp(2.15rem,10vw,3.1rem);line-height:1.04;margin:14px 0 16px;overflow-wrap:anywhere}
+  .hero p{font-size:1.05rem;line-height:1.5}
+  main{padding:34px 14px 46px}
+  .section-head{display:block;width:100%;max-width:none;padding:21px 19px;margin-bottom:22px;border-radius:20px}
+  h2{font-size:clamp(1.75rem,8vw,2.25rem);line-height:1.08}
+  .section-head p,.intro{font-size:1.02rem;line-height:1.5}
+  .grid{gap:14px}
+  .card{gap:13px;min-height:0;padding:19px 16px;border-radius:19px}
+  .symbol{flex:0 0 46px;width:46px;height:46px;border-radius:14px;font-size:.9rem}
+  .card h3{font-size:1.3rem;line-height:1.15}
+  .card p{font-size:.98rem;line-height:1.45}
+  .card-bottom{font-size:.94rem;margin-top:10px}
+  .notice,.info,.cta{margin-top:26px;padding:22px 19px;border-radius:20px;font-size:1rem}
+  footer{padding:23px 16px;font-size:.95rem}
+}
+@media(max-width:360px){
+  .brand{font-size:.75rem}
+  .card{gap:10px;padding:16px 13px}
+  .symbol{flex-basis:40px;width:40px;height:40px}
+  .navlinks{gap:10px 15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
 /* Identidad GEA adaptada a la paleta de Ciencias */
